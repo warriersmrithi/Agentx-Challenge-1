@@ -1,0 +1,9 @@
+# Abstract (Round 1)
+
+Our prototype, **AgentX Anticipatory Commerce**, helps shoppers find a catalogue item while they are still describing it. Instead of waiting for the full sentence, it reads each word as it arrives, updates category, colour, size, brand, and budget filters, and searches the catalogue early. A final check applies later constraints and corrections before returning a product. The rules-based parser handles common corrections, spoken English prices, product synonyms, and a small set of Hindi-English terms.
+
+On the supplied public development set of 300 requests, the prototype reached 72.3% final accuracy against the starter evaluator's 52.7% baseline, scored 28.9 against 20.0, recorded zero wrong commits, and used an average of one counted search per request. Accuracy was 63.6% on correction-tagged requests, 72.0% on late-constraint requests, and 64.0% on code-mixed requests. Average earliness rounded to zero words, so these results show improved final selection and bounded search use, not yet a proven speed advantage. Hidden-set performance may differ.
+
+The innovation is a streaming, correction-aware filter state with a broad early candidate pool: constraints that arrive later are re-applied to that pool before the final answer. The prototype runs with the starter kit and Python's standard library, so its local compute cost is negligible; a production cost estimate cannot be made until hosting, traffic, and the required commerce-service integration are specified.
+
+The official brief requires a Rezolve Labs capability. The materials supplied with this project do not document a Rezolve endpoint, coupon activation flow, or credentials. Accordingly, this build does not claim Rezolve Labs use and is not yet compliant with that requirement. Integration and re-benchmarking are pending receipt of the official API documentation and authorized credentials. No API access has been fabricated.
