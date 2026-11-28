@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Client Account — StyleFit Atelier</title>
+  <meta name="description" content="Register your StyleFit account for custom 3D AR measurements, size recommendations, and private seasonal previews.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Global Header Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">StyleFit<span class="dot"></span></a>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="dashboard.html" class="nav-link">Shop</a></li>
+          <li><a href="ar.html" class="nav-link nav-pill-ar">AR Try-On</a></li>
+          <li><a href="orders.html" class="nav-link">Orders</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="owner-login.html" class="for-business-link">For Business</a>
+        <a href="cart.html" class="cart-icon-btn" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <button class="nav-toggle-btn" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <div class="auth-editorial-container">
+      <div class="auth-editorial-layout">
+        <!-- Editorial Visual Side -->
+        <div class="editorial-visual-col">
+          <img 
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop" 
+            alt="Editorial Couture Fashion Silhouette" 
+            class="editorial-visual-bg"
+          >
+          <div class="editorial-visual-overlay"></div>
+
+          <div class="editorial-visual-content">
+            <div>
+              <span class="editorial-hero-tag">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="12" cy="12" r="10"></circle>
+                </svg>
+                Digital Fit Haute Couture
+              </span>
+              <h2 class="editorial-headline">
+                Your Silhouette, <em>Perfected in 3D</em>
+              </h2>
+              <p style="font-size: 1.05rem; line-height: 1.6; opacity: 0.9; max-width: 480px;">
+                Create your verified profile to unlock automatic sizing across silks, structured tailoring, and cashmere outerwear.
+              </p>
+            </div>
+
+            <div class="editorial-quote-badge">
+              <p>"The single most accurate virtual dressing room on the web today. No more returns due to sizing ambiguity."</p>
+              <span>— Modern Vogue Studio Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Column with Live Password Strength & Match Checking -->
+        <div class="editorial-form-col">
+          <div class="editorial-form-header">
+            <span class="editorial-badge">New Client Membership</span>
+            <h1 class="editorial-title">Join StyleFit</h1>
+            <p class="editorial-subtitle">Calibrate your wardrobe with live AR fit tracking.</p>
+          </div>
+
+          <!-- Google Identity Services sign-up (verified by the server) -->
+          <div class="google-signin-block" data-google-signin data-google-context="signup" style="margin-bottom: 1.5rem;">
+            <!-- Google renders its official button here when GOOGLE_CLIENT_ID is configured on the server -->
+            <div class="google-button-slot" data-google-button hidden></div>
+            <button type="button" class="btn-social" data-google-fallback style="width: 100%; padding: 0.85rem; border-color: rgba(110,115,80,0.25);">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/>
+              </svg>
+              Sign Up with Google
+            </button>
+            <p class="google-signin-hint">Opens Google's own sign-in window. If nothing happens, allow pop-ups for this site.</p>
+            <p class="form-status" data-google-status role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="auth-divider">
+            <span>Or register with email</span>
+          </div>
+
+          <!-- Registration Form -->
+          <form id="signup-form" novalidate>
+            <p class="form-status" id="signup-status" role="alert"></p>
+            <div class="form-group">
+              <label class="form-label" for="signup-name">Your Full Name</label>
+              <input 
+                type="text" 
+                id="signup-name" 
+                name="name"
+                autocomplete="name"
+                class="form-input" 
+                placeholder="e.g. Elena Vance" 
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="signup-email">Email Address</label>
+              <input 
+                type="email" 
+                id="signup-email" 
+                name="email"
+                autocomplete="email"
+                class="form-input" 
+                placeholder="elena@example.com" 
+                required
+              >
+            </div>
+
+            <!-- Password with Real-Time Strength Meter -->
+            <div class="form-group">
+              <label class="form-label" for="signup-password">Create Secure Password</label>
+              <div class="password-container">
+                <input 
+                  type="password" 
+                  id="signup-password" 
+                  name="password"
+                  autocomplete="new-password"
+                  class="form-input" 
+                  placeholder="At least 8 characters" 
+                  required
+                >
+                <button type="button" class="pw-toggle" aria-label="Toggle password visibility">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Password Strength Bar & Checklist -->
+              <div class="password-meter-wrap">
+                <div class="password-meter-bar">
+                  <div id="password-meter-fill" class="password-meter-fill"></div>
+                </div>
+                <div class="password-strength-info">
+                  <span>Strength:</span>
+                  <span id="password-strength-text">Enter password</span>
+                </div>
+                <div class="password-criteria-list">
+                  <span class="criteria-item" id="rule-length"><span class="icon">•</span> 8+ Characters</span>
+                  <span class="criteria-item" id="rule-number"><span class="icon">•</span> Contains Number</span>
+                  <span class="criteria-item" id="rule-special"><span class="icon">•</span> Uppercase / Symbol</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Confirm Password with Live Matching Feedback -->
+            <div class="form-group">
+              <label class="form-label" for="signup-confirm-password">Confirm Password</label>
+              <div class="password-container">
+                <input 
+                  type="password" 
+                  id="signup-confirm-password" 
+                  name="confirmPassword"
+                  autocomplete="new-password"
+                  class="form-input" 
+                  placeholder="Re-enter your password" 
+                  required
+                >
+                <button type="button" class="pw-toggle" aria-label="Toggle password visibility">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+              <div id="password-match-feedback" class="password-match-feedback"></div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label class="checkbox-label" style="font-size: 0.85rem; line-height: 1.4;">
+                <input type="checkbox" id="signup-terms" name="terms" required>
+                <span>I agree to StyleFit's <a href="settings.html" class="link-styled">Terms of Service</a> & <a href="settings.html" class="link-styled">Privacy Policy</a></span>
+              </label>
+            </div>
+
+            <button type="submit" id="btn-signup-submit" class="btn btn-primary btn-full btn-lg" style="margin-bottom: 1.25rem;">
+              Create Client Profile &rarr;
+            </button>
+          </form>
+
+          <div style="font-size: 0.92rem; color: var(--text-muted); text-align: center;">
+            Already have an account? <a href="login.html" class="link-styled">Sign In here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 StyleFit Inc. All rights reserved.</p>
+      <div style="display: flex; gap: 1.5rem;">
+        <a href="index.html">Home</a>
+        <a href="login.html">Sign In</a>
+        <a href="settings.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

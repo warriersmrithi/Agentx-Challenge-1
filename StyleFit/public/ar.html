@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AR Try-On — StyleFit</title>
+  <meta name="description" content="Try on StyleFit garments in your browser: live webcam mirror with body-landmark tracking, or a photo you upload.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script src="ar-tryon.js" defer></script>
+</head>
+<body>
+
+  <!-- Global Header Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">StyleFit<span class="dot"></span></a>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="dashboard.html" class="nav-link">Shop</a></li>
+          <li><a href="ar.html" class="nav-link active nav-pill-ar">AR Try-On</a></li>
+          <li><a href="orders.html" class="nav-link">Orders</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="owner-login.html" class="for-business-link">For Business</a>
+        <a href="login.html" class="btn btn-outline btn-sm btn-sign-in">Sign In</a>
+        <a href="cart.html" class="cart-icon-btn" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <button class="nav-toggle-btn" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <div class="container" style="padding-top: 2rem;">
+      <!-- Luxury Atelier Dressing Suite -->
+      <section class="atelier-dressing-suite">
+        <!-- Suite Header & Dual Mode Switcher -->
+        <div class="atelier-top-nav">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem;">
+              <span class="badge badge-olive" style="background: rgba(110,115,80,0.3); color: #C2D19E;">
+                Pose-Aligned AR Preview
+              </span>
+              <span class="badge badge-pink" style="font-size: 0.72rem;">Runs in your browser</span>
+            </div>
+            <h1 style="font-family: var(--font-serif); font-size: 2.3rem; margin-bottom: 0.2rem;">
+              <span id="ar-current-garment-name">Olive Belted Silk Midi Dress</span>
+            </h1>
+            <p id="ar-current-garment-subtitle" style="color: #A39D93; font-size: 0.95rem;">
+              100% mulberry silk with gentle hourglass taper
+            </p>
+          </div>
+
+          <!-- Dual Mode Toggle (Webcam Live Mirror vs Photo Upload) -->
+          <div class="atelier-mode-switcher">
+            <button type="button" id="btn-mode-webcam" class="studio-mode-pill active">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              Live Camera Mirror
+            </button>
+            <button type="button" id="btn-mode-upload" class="studio-mode-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              Upload Photo Fitting
+            </button>
+          </div>
+        </div>
+
+        <!-- Atelier Workspace Grid -->
+        <div class="atelier-grid">
+          <!-- Left Column: Viewport (the canvas is the single render surface for preview and capture) -->
+          <div>
+            <div class="atelier-viewport-wrap">
+              <!-- Viewfinder Corner Brackets -->
+              <div class="viewfinder-corner top-left"></div>
+              <div class="viewfinder-corner top-right"></div>
+              <div class="viewfinder-corner bottom-left"></div>
+              <div class="viewfinder-corner bottom-right"></div>
+
+              <!-- Viewfinder Metadata -->
+              <div class="viewfinder-meta">
+                <span id="viewfinder-mode-tag" class="viewfinder-tag">○ CAMERA OFF</span>
+              </div>
+
+              <!-- Body Detection HUD Pill (truthful tracking state) -->
+              <div id="body-detection-pill" class="body-detection-pill searching">
+                <span id="detection-dot" class="detection-dot searching"></span>
+                <span id="body-detection-text">Waiting for camera</span>
+              </div>
+
+              <!-- Shutter Flash Animation -->
+              <div class="ar-flash-overlay"></div>
+
+              <!-- Loading / Status Pill (body tracker and garment preparation) -->
+              <div id="ar-scan-status-pill" class="scan-status-pill" style="display: none;">
+                <span class="dot pulse"></span> <span id="ar-scan-status-text">Loading body tracker...</span>
+              </div>
+
+              <!-- Live Video Source (kept invisible; frames are drawn onto the canvas) -->
+              <video id="ar-live-video" playsinline muted autoplay></video>
+
+              <!-- Composite Canvas: camera frame or photo + aligned garment -->
+              <canvas id="ar-composite-canvas" width="768" height="960"></canvas>
+
+              <!-- Garment preview shown while the cut-out is being prepared -->
+              <div id="garment-ar-overlay" class="garment-live-overlay">
+                <img id="garment-overlay-img" src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=800&auto=format&fit=crop" alt="Selected garment">
+              </div>
+
+              <!-- Positioning guide (visible while searching for a body) -->
+              <div id="ar-target-reticle" class="ar-target-reticle reticle-searching" style="display: none;">
+                <div class="ar-marker-point" style="top: 18%; left: 48%;" title="Shoulder Line"></div>
+                <div class="ar-marker-point" style="top: 52%; left: 48%;" title="Hip Line"></div>
+              </div>
+
+              <!-- Start Camera call-to-action -->
+              <div id="ar-camera-cta" class="ar-camera-cta">
+                <button type="button" id="btn-ar-start-camera" class="btn btn-primary btn-lg">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                  Start Camera
+                </button>
+                <p id="ar-camera-cta-text">Stand 1.5–2 m (5–6 ft) from the camera so your shoulders and hips are in view.</p>
+              </div>
+
+              <!-- Camera Floating Control Bar -->
+              <div class="ar-controls-bar">
+                <button type="button" id="btn-ar-rotate" class="ar-control-btn" title="Mirror / un-mirror the preview">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                  </svg>
+                </button>
+
+                <button type="button" id="btn-ar-shutter" class="ar-shutter-btn" title="Capture try-on photo">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+
+                <button type="button" id="btn-ar-zoom" class="ar-control-btn" title="Cycle camera zoom (1x, 1.25x, 1.5x)">
+                  <span>1x</span>
+                </button>
+
+                <button type="button" id="btn-ar-stop-camera" class="ar-control-btn" title="Stop camera" disabled>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                    <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Camera error / diagnostic notice -->
+            <div id="webcam-permission-alert" class="permission-alert-box" style="display: none; margin-top: 1.2rem;">
+              <div style="display: flex; align-items: flex-start; gap: 0.8rem;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; color: #E7AEB8; margin-top: 2px;">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <div>
+                  <strong id="webcam-permission-title" style="color: #FFFFFF; font-size: 0.95rem;">Camera could not start</strong>
+                  <p id="webcam-permission-message" style="margin: 0.35rem 0 0.8rem 0; font-size: 0.85rem; color: #EADFC9; line-height: 1.5;">
+                    Webcam access needs a secure page: open the site over <code>https://</code> or <code>http://localhost</code>.
+                  </p>
+                  <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                    <button type="button" id="btn-launch-sim-camera" class="btn btn-primary btn-sm">
+                      ↻ Retry Camera
+                    </button>
+                    <button type="button" id="btn-fallback-to-upload" class="btn btn-outline btn-sm" style="border-color: rgba(255,255,255,0.3); color: #fff;">
+                      Use a Photo Instead
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Viewport Actions -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.2rem; flex-wrap: wrap; gap: 0.8rem;">
+              <button type="button" id="btn-ar-compare" class="btn btn-outline btn-sm" style="border-color: rgba(255,255,255,0.25); color: #fff;">
+                Compare Before & After
+              </button>
+              <button type="button" id="btn-reset-alignment" class="link-styled" style="font-size: 0.85rem; color: #EADFC9; background: none; border: none; cursor: pointer;">
+                ↺ Reset Garment Alignment
+              </button>
+            </div>
+            <p class="ar-disclaimer">
+              This is a 2D preview: the product photo is cut out in your browser and aligned to your shoulders and hips.
+              It shows placement and proportion, not exact fabric drape or fit.
+            </p>
+          </div>
+
+          <!-- Right Column: Atelier Customization Controls -->
+          <div class="atelier-controls-panel">
+            <!-- 1a. Photo Upload Box (Upload Mode Only) -->
+            <div class="upload-mode-panel atelier-card hidden">
+              <h3 style="font-family: var(--font-serif); font-size: 1.25rem; color: #FFFFFF; margin-bottom: 0.35rem;">
+                Your Figure / Photo
+              </h3>
+              <p style="font-size: 0.82rem; color: #A39D93; margin-bottom: 1.2rem;">
+                Upload a front-facing photo with your shoulders and hips visible. It is processed on this device only.
+              </p>
+
+              <input type="file" id="ar-photo-input" accept="image/*" style="display: none;">
+
+              <div id="ar-upload-dropzone" class="ar-upload-dropzone" role="button" tabindex="0" aria-label="Choose a photo to upload">
+                <div style="width: 44px; height: 44px; border-radius: 50%; background: rgba(234, 223, 201, 0.1); color: var(--accent-pink-soft); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 0.6rem;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                </div>
+                <div style="font-weight: 700; font-size: 0.92rem; color: #FFFFFF;">Upload Your Picture</div>
+                <div style="font-size: 0.75rem; color: #8F887C; margin-top: 0.2rem;">Drag and drop or click to browse</div>
+              </div>
+
+              <!-- Quick Presets -->
+              <div style="font-size: 0.8rem; font-weight: 600; color: #B8B1A4; margin-bottom: 0.5rem;">Or test with a sample photo:</div>
+              <div class="preset-models-strip">
+                <div class="preset-model-card" data-model-src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" alt="Elena">
+                  <h5>Elena</h5>
+                  <span>Tailored S</span>
+                </div>
+                <div class="preset-model-card active" data-model-src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop">
+                  <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=200&auto=format&fit=crop" alt="Sophia">
+                  <h5>Sophia</h5>
+                  <span>Hourglass M</span>
+                </div>
+                <div class="preset-model-card" data-model-src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=800&auto=format&fit=crop">
+                  <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=200&auto=format&fit=crop" alt="Camilla">
+                  <h5>Camilla</h5>
+                  <span>Athletic L</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1b. Live Figure & Body Tracking (Webcam Mode Only) -->
+            <div class="webcam-mode-panel atelier-card">
+              <h3 style="font-family: var(--font-serif); font-size: 1.25rem; color: #FFFFFF; margin-bottom: 0.35rem;">
+                Live Figure & Body Tracking
+              </h3>
+              <p style="font-size: 0.82rem; color: #A39D93; margin-bottom: 1.2rem;">
+                MediaPipe Pose finds your shoulders, hips and knees in each camera frame, on this device.
+              </p>
+
+              <div class="figure-telemetry-box">
+                <div class="telemetry-row">
+                  <span class="telemetry-label">Figure Status:</span>
+                  <span id="telemetry-status" class="telemetry-value">Waiting for camera</span>
+                </div>
+                <div class="telemetry-row">
+                  <span class="telemetry-label">Body Landmarks:</span>
+                  <span id="telemetry-region" class="telemetry-value">—</span>
+                </div>
+                <div class="telemetry-row">
+                  <span class="telemetry-label">Landmark Visibility:</span>
+                  <span id="telemetry-score" class="telemetry-value">—</span>
+                </div>
+                <div class="telemetry-row">
+                  <span class="telemetry-label">Recommended Distance:</span>
+                  <span class="telemetry-value">1.5–2 m (5–6 ft)</span>
+                </div>
+              </div>
+
+              <div style="margin-top: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                <button type="button" id="btn-request-cam-perm" class="btn btn-secondary btn-sm btn-full">
+                  Start Camera
+                </button>
+                <button type="button" id="btn-ar-capture-tryon" class="btn btn-primary btn-sm btn-full" disabled>
+                  Capture Try-On Photo
+                </button>
+                <button type="button" id="btn-toggle-camera-source" class="btn btn-outline btn-sm btn-full" style="border-color: rgba(255,255,255,0.2); color: #fff;" disabled>
+                  Stop Camera
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Interactive Garment Drape & Alignment Tuner -->
+            <div class="atelier-card">
+              <h3 style="font-family: var(--font-serif); font-size: 1.25rem; color: #FFFFFF; margin-bottom: 0.35rem;">
+                Drape & Fit Calibration
+              </h3>
+              <p style="font-size: 0.82rem; color: #A39D93; margin-bottom: 1.2rem;">
+                Fine-tune on top of the automatic body alignment.
+              </p>
+
+              <!-- Size selector in AR -->
+              <div style="margin-bottom: 1.2rem;">
+                <div class="slider-label">
+                  <span>Selected Size Drape:</span>
+                  <span id="ar-size-label" style="color: var(--accent-pink-soft);">Size Medium (M)</span>
+                </div>
+                <div class="ar-size-btn-group">
+                  <button type="button" class="ar-size-btn">XS</button>
+                  <button type="button" class="ar-size-btn">S</button>
+                  <button type="button" class="ar-size-btn active">M</button>
+                  <button type="button" class="ar-size-btn">L</button>
+                  <button type="button" class="ar-size-btn">XL</button>
+                </div>
+              </div>
+
+              <!-- Scale Slider -->
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>Garment Scale (Fit Ratio)</span>
+                </div>
+                <input type="range" id="slider-garment-scale" class="atelier-slider" min="0.75" max="1.35" step="0.02" value="1.0">
+              </div>
+
+              <!-- Vertical Alignment Slider -->
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>Shoulder Height (Vertical)</span>
+                </div>
+                <input type="range" id="slider-garment-y" class="atelier-slider" min="-100" max="100" step="2" value="0">
+              </div>
+
+              <!-- Horizontal Alignment Slider -->
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>Center Line (Horizontal)</span>
+                </div>
+                <input type="range" id="slider-garment-x" class="atelier-slider" min="-80" max="80" step="2" value="0">
+              </div>
+
+              <!-- Opacity / Drape View Slider -->
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>Fabric Sheer / Contour Blend</span>
+                </div>
+                <input type="range" id="slider-garment-opacity" class="atelier-slider" min="0.5" max="1.0" step="0.05" value="0.95">
+              </div>
+            </div>
+
+            <!-- 3. Garment Switcher (filled from STYLEFIT_PRODUCTS by ar-tryon.js) -->
+            <div class="atelier-card">
+              <h3 style="font-family: var(--font-serif); font-size: 1.25rem; color: #FFFFFF; margin-bottom: 0.8rem;">
+                Switch Wardrobe Piece
+              </h3>
+              <div id="ar-garment-list" style="display: flex; flex-direction: column; gap: 0.5rem; max-height: 240px; overflow-y: auto; padding-right: 0.3rem;">
+                <button type="button" class="btn btn-outline btn-sm ar-garment-btn active" data-garment="olive-silk-midi" style="border-color: rgba(255,255,255,0.18); color:#fff; justify-content: flex-start; text-align: left;">
+                  <span>1. Olive Silk Midi Dress</span> &nbsp;&bull;&nbsp; $185
+                </button>
+              </div>
+
+              <!-- Direct Purchase CTA -->
+              <div style="margin-top: 1.5rem;">
+                <a id="btn-ar-buy-now" href="product.html?id=olive-silk-midi" class="btn btn-primary btn-full btn-lg">
+                  Order This Garment &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 StyleFit Inc. All rights reserved.</p>
+      <div style="display: flex; gap: 1.5rem;">
+        <a href="dashboard.html">Shop Catalog</a>
+        <a href="fittingroom.html">Fitting Room</a>
+        <a href="cart.html">View Cart</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

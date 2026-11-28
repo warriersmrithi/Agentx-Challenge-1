@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Profile — StyleFit</title>
+  <meta name="description" content="View your personal measurements, order history, and saved AR sizing profile on StyleFit.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Global Header Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">StyleFit<span class="dot"></span></a>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="dashboard.html" class="nav-link">Shop</a></li>
+          <li>
+            <a href="ar.html" class="nav-link nav-pill-ar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h20M12 2v20M5 5l14 14M5 19L19 5"></path>
+              </svg>
+              AR Try-On
+            </a>
+          </li>
+          <li><a href="orders.html" class="nav-link">Orders</a></li>
+          <li><a href="profile.html" class="nav-link active">Profile</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="owner-login.html" class="for-business-link">For Business</a>
+        <button type="button" id="btn-sign-out" class="btn btn-outline btn-sm">Sign Out</button>
+        <a href="cart.html" class="cart-icon-btn" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <button class="nav-toggle-btn" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <div class="container" style="padding-top: 2.5rem;">
+      <!-- Profile Header Card (Dynamically Populated by script.js) -->
+      <div class="profile-header-card">
+        <div class="profile-avatar">
+          <div id="profile-avatar-initials" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: var(--accent-olive); color: #fff; font-size: 2.2rem; font-weight: 700;">
+            &nbsp;
+          </div>
+        </div>
+        <div style="flex-grow: 1;">
+          <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.3rem;">
+            <h1 id="profile-user-name" style="font-family: var(--font-serif); font-size: 2.2rem;">Loading...</h1>
+            <span class="badge badge-pink">VIP Client</span>
+          </div>
+          <p id="profile-user-email" style="color: var(--text-muted); font-size: 0.95rem;">
+            &nbsp;
+          </p>
+          <div style="display: flex; gap: 0.6rem; margin-top: 0.8rem;">
+            <span class="badge badge-olive">Primary Size: M (US 6-8)</span>
+            <span class="badge badge-info">Verified AR Scan Active</span>
+          </div>
+        </div>
+        <div>
+          <a href="settings.html" class="btn btn-outline btn-sm">Edit Preferences</a>
+        </div>
+      </div>
+
+      <!-- Quick Stats Grid -->
+      <div class="profile-stats-grid">
+        <div class="profile-stat-box">
+          <div class="profile-stat-number" id="profile-order-count">—</div>
+          <div style="font-size: 0.9rem; font-weight: 600; color: var(--text-dark); margin-top: 0.3rem;">Total Orders</div>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;" id="profile-order-note">&nbsp;</p>
+        </div>
+
+        <div class="profile-stat-box">
+          <div class="profile-stat-number" style="color: var(--accent-pink-deep);">24</div>
+          <div style="font-size: 0.9rem; font-weight: 600; color: var(--text-dark); margin-top: 0.3rem;">Wishlist Items</div>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">3 currently on private sale</p>
+        </div>
+
+        <div class="profile-stat-box">
+          <div class="profile-stat-number" style="color: #4E7754;">5</div>
+          <div style="font-size: 0.9rem; font-weight: 600; color: var(--text-dark); margin-top: 0.3rem;">Verified Reviews</div>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">100% Fit helpfulness score</p>
+        </div>
+      </div>
+
+      <!-- Saved AR Measurements Card -->
+      <div class="card" style="margin-bottom: 3rem;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <span class="badge badge-olive" style="margin-bottom: 0.4rem;">AR Calibration</span>
+            <h2 style="font-family: var(--font-serif); font-size: 1.6rem;">Saved Body Silhouette & Fit Metrics</h2>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">
+              Scanned with StyleFit AR TrueFit Camera.
+            </p>
+          </div>
+          <a href="ar.html" class="btn btn-secondary btn-sm">
+            Launch AR Re-Scan
+          </a>
+        </div>
+
+        <div class="fit-metrics-grid" style="margin-bottom: 1.5rem;">
+          <div class="fit-metric-item">
+            <h4>Height</h4>
+            <div class="val">5' 8"</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted);">173 cm</p>
+          </div>
+          <div class="fit-metric-item">
+            <h4>Bust</h4>
+            <div class="val">34.5"</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted);">88 cm</p>
+          </div>
+          <div class="fit-metric-item">
+            <h4>Waist</h4>
+            <div class="val">27.0"</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted);">69 cm</p>
+          </div>
+          <div class="fit-metric-item">
+            <h4>Hips</h4>
+            <div class="val">37.2"</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted);">94 cm</p>
+          </div>
+        </div>
+
+        <div style="font-size: 0.88rem; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between;">
+          <span>Preferred Fit Silhouette: <strong>Comfort Relaxed / Semi-Tailored</strong></span>
+          <a href="fittingroom.html" class="link-styled">View 3D Fit Avatar &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Quick Links Tiles -->
+      <section style="margin-bottom: 4rem;">
+        <h2 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 1.5rem;">Account Portals</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;">
+          <!-- Tile 1: Order History -->
+          <a href="orders.html" class="card" style="display: flex; align-items: center; gap: 1.2rem;">
+            <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--bg-deep-beige); color: var(--accent-olive); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="3" width="15" height="13"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              </svg>
+            </div>
+            <div>
+              <h3 style="font-size: 1.05rem; font-weight: 700;">Order History</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Track active shipments & invoices</p>
+            </div>
+          </a>
+
+          <!-- Tile 2: Saved Measurements -->
+          <a href="fittingroom.html" class="card" style="display: flex; align-items: center; gap: 1.2rem;">
+            <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--bg-deep-beige); color: var(--accent-olive); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+              </svg>
+            </div>
+            <div>
+              <h3 style="font-size: 1.05rem; font-weight: 700;">Saved Measurements</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Review 3D silhouette details</p>
+            </div>
+          </a>
+
+          <!-- Tile 3: Wishlist -->
+          <a href="dashboard.html" class="card" style="display: flex; align-items: center; gap: 1.2rem;">
+            <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--bg-deep-beige); color: var(--accent-olive); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 style="font-size: 1.05rem; font-weight: 700;">Curated Wishlist</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">24 items saved for later</p>
+            </div>
+          </a>
+
+          <!-- Tile 4: Settings -->
+          <a href="settings.html" class="card" style="display: flex; align-items: center; gap: 1.2rem;">
+            <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--bg-deep-beige); color: var(--accent-olive); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 style="font-size: 1.05rem; font-weight: 700;">Account Settings</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Theme, privacy, notifications</p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 StyleFit Inc. All rights reserved.</p>
+      <div style="display: flex; gap: 1.5rem;">
+        <a href="dashboard.html">Catalog</a>
+        <a href="orders.html">Orders</a>
+        <a href="settings.html">Settings</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

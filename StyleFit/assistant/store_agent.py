@@ -1,0 +1,198 @@
+"""Correction-aware shopping helper over StyleFit's live in-stock products."""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+STARTER = REPO_ROOT / "starter_kit" / "ps1-anticipatory-commerce"
+sys.path.insert(0, str(STARTER))
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from agent import _budget_value  # noqa: E402
+
+
+COLOUR_WORDS = (
+    "champagne", "oatmeal", "charcoal", "maroon", "beige", "brown", "green",
+    "yellow", "silver", "orange", "purple", "violet", "black", "white", "olive",
+    "cream", "tan", "navy", "blue", "grey", "gray", "red", "pink", "gold", "sand",
+)
+COLOUR_CANONICAL = {"gray": "grey"}
+SIZE_WORDS = {
+    "extra small": "XS", "x small": "XS", "xs": "XS", "small": "S", "s": "S",
+    "medium": "M", "med": "M", "m": "M", "large": "L", "l": "L",
+    "extra large": "XL", "x large": "XL", "xl": "XL", "xxl": "XXL",
+    "2xl": "XXL", "double xl": "XXL", "xx large": "XXL",
+}
+CATEGORY_TERMS = {
+    "Dresses": ("sundress", "sundresses", "dress", "dresses"),
+    "Tops": ("cardigan", "blouse", "t-shirt", "tshirt", "tee", "top", "tops"),
+    "Pants & Jeans": ("trousers", "trouser", "pants", "pant", "jeans", "denim", "chino"),
+    "Skirts": ("skirts", "skirt"),
+    "Outerwear": ("outerwear", "trench", "coat", "jacket"),
+}
+STOPWORDS = {"a", "an", "and", "for", "i", "in", "looking", "me", "my", "of", "please", "show", "the", "want", "with"}
+NUMBER_WORDS = (
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+    "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
+    "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "sixty", "seventy",
+    "eighty", "ninety", "hundred", "thousand",
+)
+
+
+def _matches(text: str, term: str):
+    return list(re.finditer(r"(?<!\w)" + re.escape(term) + r"(?!\w)", text))
+
+
+def _extract_filters(text: str, products: list[dict]) -> dict:
+    normalized = text.lower()
+    filters = {}
+
+    categories = []
+    for category, terms in CATEGORY_TERMS.items():
+        for term in terms:
+            categories.extend((m.start(), category) for m in _matches(normalized, term))
+    if categories:
+        filters["category"] = max(categories)[1]
+
+    known_colours = set()
+    for product in products:
+        known_colours.update(product["colours"])
+    colour_mentions = []
+    for colour in known_colours:
+        for term in (colour, "gray" if colour == "grey" else colour):
+            colour_mentions.extend((m.start(), colour) for m in _matches(normalized, term))
+    if colour_mentions:
+        filters["colour"] = max(colour_mentions)[1]
+
+    sizes = {size.upper() for product in products for size in product.get("sizes", [])}
+    size_terms = dict(SIZE_WORDS)
+    size_terms.update({size.lower(): size for size in sizes})
+    size_mentions = []
+    for term, value in size_terms.items():
+        for match in _matches(normalized, term):
+            # Single-letter sizes are only meaningful after a size cue or a correction marker.
+            if len(term) == 1 and not re.search(
+                r"\b(?:size|sized|actually|instead|rather|make that|sorry)\s+$",
+                normalized[:match.start()],
+            ):
+                continue
+            size_mentions.append((match.start(), value))
+    if size_mentions:
+        filters["size"] = max(size_mentions)[1]
+
+    number_words = "|".join(sorted(NUMBER_WORDS, key=len, reverse=True))
+    amount = rf"(?:\d+(?:,\d{{3}})*(?:\.\d+)?k?|(?:{number_words})(?:\s+(?:and\s+)?(?:{number_words})){{0,3}})"
+    budget_pattern = re.compile(
+        rf"\b(?:under|below|less than|within|not more than|no more than|up to|max(?:imum)?|budget(?: of)?)\s+"
+        rf"(?:rs\.?\s*|inr\s*|₹\s*)?({amount})",
+        re.I,
+    )
+    budgets = []
+    for match in budget_pattern.finditer(normalized):
+        value = _budget_value(match.group(1))
+        if value is not None:
+            budgets.append((match.start(), value))
+    if budgets:
+        filters["max_price"] = max(budgets)[1]
+    return filters
+
+
+class StoreTools:
+    """Counted search against the product list returned by StyleFit's public API."""
+
+    def __init__(self, products: list[dict]):
+        self.products = []
+        self.searches = 0
+        self.seen = {}
+        for product in products:
+            if int(product.get("stock", 0) or 0) <= 0:
+                continue
+            explicit = product.get("colors") or []
+            text = " ".join(str(product.get(k) or "") for k in ("name", "subtitle", "description", "fabric")).lower()
+            colours = {str(c).lower() for c in explicit}
+            # Seed products may leave color metadata empty. Only infer a color when its name or
+            # supplied product copy explicitly contains that color word.
+            colours.update(c for c in COLOUR_WORDS if _matches(text, c))
+            self.products.append({**product, "colours": sorted({COLOUR_CANONICAL.get(c, c) for c in colours})})
+
+    def search(self, query="", filters=None, k=20):
+        self.searches += 1
+        filters = filters or {}
+        words = {w for w in re.findall(r"[a-z0-9]+", query.lower()) if w not in STOPWORDS}
+        hits = []
+        for product in self.products:
+            if filters.get("category") and product["category"].casefold() != filters["category"].casefold():
+                continue
+            if filters.get("colour") and filters["colour"].casefold() not in product["colours"]:
+                continue
+            if filters.get("size") and filters["size"].upper() not in {s.upper() for s in product.get("sizes", [])}:
+                continue
+            if filters.get("max_price") is not None and float(product["price"]) > float(filters["max_price"]):
+                continue
+            searchable = " ".join((product.get("name", ""), product.get("subtitle", ""),
+                                   product.get("description", ""), product.get("category", ""))).lower()
+            score = len(words & set(re.findall(r"[a-z0-9]+", searchable)))
+            sizes = product.get("sizes", [])
+            selected_size = filters.get("size") or product.get("recommendedSize") or (sizes[0] if sizes else "")
+            hit = {
+                "product_id": product["id"],
+                "id": product["id"],
+                "title": product["name"],
+                "name": product["name"],
+                "brand": product.get("brand") or "",
+                "category": product["category"],
+                "colour": (filters.get("colour") or (product["colours"][0] if len(product["colours"]) == 1 else "")),
+                "size": selected_size,
+                "sizes": sizes,
+                "price": product["price"],
+                "stock": product["stock"],
+                "image": product.get("image") or "",
+                "description": product.get("description") or "",
+                "score": score,
+            }
+            self.seen[hit["product_id"]] = hit
+            hits.append(hit)
+        hits.sort(key=lambda hit: (-hit["score"], float(hit["price"]), hit["title"].casefold()))
+        return hits[:k]
+
+
+class Agent:
+    """Streaming filters and conservative matching over the actual StyleFit shop."""
+
+    def __init__(self, tools: StoreTools):
+        self.tools = tools
+        self.start(None)
+
+    def start(self, _request_id):
+        self.words = []
+        self.last_filters = {}
+        self.last_hits = []
+        self.searched_states = set()
+        self.committed = None
+
+    def _extract(self):
+        return _extract_filters(" ".join(self.words), self.tools.products)
+
+    def observe(self, word):
+        self.words.append(str(word))
+        filters = self._extract()
+        self.last_filters = filters
+        state = tuple(sorted((key, str(value).casefold()) for key, value in filters.items()))
+        if filters and state not in self.searched_states:
+            self.searched_states.add(state)
+            self.last_hits = self.tools.search(" ".join(self.words), filters)
+        ending = self.words[-1].lower().strip(".,!?;:")
+        if ending in {"please", "thanks", "done"} and len(filters) >= 2 and len(self.last_hits) == 1:
+            self.committed = self.last_hits[0]["product_id"]
+            return {"commit": self.committed, "filters": filters, "confidence": 0.95}
+        return {"filters": filters, "confidence": min(0.95, 0.35 + 0.12 * len(filters))}
+
+    def finish(self):
+        filters = self._extract()
+        state = tuple(sorted((key, str(value).casefold()) for key, value in filters.items()))
+        if not self.last_hits or state not in self.searched_states:
+            self.last_hits = self.tools.search(" ".join(self.words), filters)
+            self.searched_states.add(state)
+        return self.last_hits[0]["product_id"] if self.last_hits else None

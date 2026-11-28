@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — StyleFit Secure Purchase</title>
+  <meta name="description" content="Finalize your order with encrypted checkout and guaranteed fit replacement.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Global Header Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">StyleFit<span class="dot"></span></a>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="dashboard.html" class="nav-link">Shop</a></li>
+          <li><a href="ar.html" class="nav-link nav-pill-ar">AR Try-On</a></li>
+          <li><a href="orders.html" class="nav-link">Orders</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="owner-login.html" class="for-business-link">For Business</a>
+        <a href="login.html" class="btn btn-outline btn-sm btn-sign-in">Sign In</a>
+        <a href="cart.html" class="cart-icon-btn" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <button class="nav-toggle-btn" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <div class="container" style="padding-top: 2.5rem;">
+      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem;">
+        <a href="cart.html" class="link-styled" style="font-size: 0.9rem;">&larr; Return to Cart</a>
+        <span style="color: var(--text-muted);">&bull;</span>
+        <span style="font-size: 0.9rem; color: var(--text-muted);">Secure Checkout</span>
+      </div>
+
+      <p class="form-status" id="checkout-status" role="alert"></p>
+
+      <!-- Shown when nobody (or a merchant) is signed in: orders belong to customer accounts -->
+      <div class="notice-card" id="checkout-signin-gate" hidden>
+        <strong>Sign in to place your order.</strong>
+        <p data-gate-message>Your cart is saved on this device. Sign in or create a free account to continue to payment.</p>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+          <a href="login.html?next=checkout.html" class="btn btn-primary btn-sm">Sign In</a>
+          <a href="signup.html?next=checkout.html" class="btn btn-outline btn-sm">Create Account</a>
+        </div>
+      </div>
+
+      <div class="checkout-layout">
+        <!-- Form Details Column -->
+        <div>
+          <!-- Section 1: Shipping Address -->
+          <div class="card" style="margin-bottom: 2rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--accent-olive); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700;">1</span>
+              <h2 style="font-family: var(--font-serif); font-size: 1.5rem;">Shipping Address</h2>
+            </div>
+
+            <form id="checkout-form" novalidate>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="ship-first-name">First Name</label>
+                  <input type="text" id="ship-first-name" name="firstName" class="form-input" autocomplete="given-name" required maxlength="60">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ship-last-name">Last Name</label>
+                  <input type="text" id="ship-last-name" name="lastName" class="form-input" autocomplete="family-name" required maxlength="60">
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="ship-email">Email Address</label>
+                  <input type="email" id="ship-email" name="email" class="form-input" autocomplete="email" required maxlength="254">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ship-phone">Phone Number</label>
+                  <input type="tel" id="ship-phone" name="phone" class="form-input" autocomplete="tel" required maxlength="30">
+                </div>
+              </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="ship-address">Street Address</label>
+                  <input type="text" id="ship-address" name="address" class="form-input" autocomplete="street-address" required maxlength="200">
+                </div>
+
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label class="form-label" for="ship-city">City</label>
+                  <input type="text" id="ship-city" name="city" class="form-input" autocomplete="address-level2" required maxlength="80">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ship-state">State / Prov</label>
+                  <input type="text" id="ship-state" name="state" class="form-input" autocomplete="address-level1" required maxlength="80">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ship-zip">ZIP / Postal</label>
+                  <input type="text" id="ship-zip" name="zip" class="form-input" autocomplete="postal-code" required maxlength="20">
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Section 2: Payment (hosted by the payment provider; no card fields on StyleFit) -->
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 0.5rem;">
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--accent-olive); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700;">2</span>
+                <h2 style="font-family: var(--font-serif); font-size: 1.5rem;">Payment</h2>
+              </div>
+            </div>
+            <div id="checkout-provider-note" class="provider-note">
+              <p>Loading payment options...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary Sidebar -->
+        <aside class="order-summary-card">
+          <h3 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 1.2rem;">In Your Order</h3>
+
+          <div id="checkout-items" style="margin-bottom: 1.5rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--card-border);">
+            <p class="loading-line">Checking prices and stock...</p>
+          </div>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="checkout-subtotal">—</strong>
+          </div>
+          <div class="summary-row" id="checkout-discount-row" hidden>
+            <span>Promo discount</span>
+            <strong id="checkout-discount" style="color: var(--status-success);">—</strong>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <strong id="checkout-shipping">—</strong>
+          </div>
+          <div class="summary-row">
+            <span>Tax (8%)</span>
+            <strong id="checkout-tax">—</strong>
+          </div>
+
+          <div class="summary-row total">
+            <span>Total to Pay</span>
+            <strong id="checkout-total" style="color: var(--accent-olive);">—</strong>
+          </div>
+
+          <button type="submit" form="checkout-form" id="btn-place-order" class="btn btn-primary btn-full btn-lg" style="margin-bottom: 1rem;">
+            Place Order &amp; Pay — <span id="place-order-amount">…</span>
+          </button>
+
+          <p style="font-size: 0.78rem; text-align: center; color: var(--text-muted);">
+            Prices and stock are confirmed by the server when you place the order. Items are held for 30 minutes while you pay.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 StyleFit Inc. All rights reserved.</p>
+      <div style="display: flex; gap: 1.5rem;">
+        <a href="cart.html">Cart</a>
+        <a href="orders.html">Orders</a>
+        <a href="settings.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

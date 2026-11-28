@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merchant Portal Login — StyleFit Partner</title>
+  <meta name="description" content="Secure merchant and boutique owner management portal for StyleFit partners.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body.merchant-theme {
+      background-color: #1A1916;
+      color: #F6EFE4;
+    }
+    .merchant-theme .site-header {
+      background-color: rgba(26, 25, 22, 0.95);
+      border-bottom: 1px solid rgba(234, 223, 201, 0.12);
+    }
+    .merchant-theme .brand-logo {
+      color: #FFFFFF;
+    }
+    .merchant-theme .nav-link {
+      color: #A39D93;
+    }
+    .merchant-theme .nav-link:hover {
+      color: #FFFFFF;
+    }
+    .merchant-theme .auth-card {
+      background-color: #24221D;
+      border: 1px solid rgba(110, 115, 80, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .merchant-theme .auth-title {
+      color: #FFFFFF;
+    }
+    .merchant-theme .form-label {
+      color: #EADFC9;
+    }
+    .merchant-theme .form-input {
+      background-color: #171613;
+      border-color: rgba(110, 115, 80, 0.3);
+      color: #FFFFFF;
+    }
+    .merchant-theme .form-input:focus {
+      border-color: var(--accent-pink-deep);
+      box-shadow: 0 0 0 3px rgba(231, 174, 184, 0.15);
+    }
+    .merchant-theme .site-footer {
+      background-color: #141310;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+  </style>
+  <script src="script.js" defer></script>
+  <script src="merchant.js" defer></script>
+</head>
+<body class="merchant-theme">
+
+  <!-- Merchant Portal Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        StyleFit<span class="dot" style="background-color: var(--accent-pink-deep);"></span>
+        <span style="font-size: 0.8rem; font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 1.5px; background: rgba(231,174,184,0.18); color: var(--accent-pink-deep); padding: 0.2rem 0.6rem; border-radius: 4px; margin-left: 0.5rem;">Merchant Ops</span>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline btn-sm" style="border-color: rgba(255,255,255,0.25); color: #FFFFFF;">
+          &larr; Return to Customer Shop
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <div class="auth-wrapper">
+      <div class="auth-card auth-card-owner">
+        <div class="auth-header">
+          <span class="auth-badge" style="background: rgba(110, 115, 80, 0.25); color: #C2D19E;">
+            Verified Partner Console
+          </span>
+          <h1 class="auth-title">Merchant Login</h1>
+          <p class="auth-subtitle" style="color: #A39D93;">Access store inventory, live order feeds, and AR fit metrics</p>
+        </div>
+
+        <p class="form-status" id="merchant-login-status" role="alert"></p>
+
+        <form id="merchant-login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="owner-email">Merchant Email</label>
+            <input 
+              type="email" 
+              id="owner-email" 
+              name="email"
+              class="form-input" 
+              placeholder="you@yourboutique.com" 
+              autocomplete="username"
+              maxlength="254"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="owner-password">Password</label>
+            <div class="password-container">
+              <input 
+                type="password" 
+                id="owner-password" 
+                name="password"
+                class="form-input" 
+                placeholder="Enter merchant password" 
+                autocomplete="current-password"
+                maxlength="128"
+                required
+              >
+              <button type="button" class="pw-toggle" aria-label="Show password">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <p style="font-size: 0.8rem; color: #A39D93; margin-bottom: 1.2rem;">
+            For security, merchant sessions end after <span data-idle-minutes>30</span> minutes of inactivity. After 5 failed attempts the account is locked for 15 minutes.
+          </p>
+
+          <button type="submit" class="btn btn-primary btn-full" style="background-color: var(--accent-olive); margin-bottom: 1.25rem;">
+            Access Merchant Dashboard &rarr;
+          </button>
+        </form>
+
+        <div style="background: rgba(0,0,0,0.25); border-radius: var(--radius-md); padding: 1.2rem; border: 1px dashed rgba(255,255,255,0.1); margin-top: 1.5rem; text-align: center;">
+          <h4 style="font-size: 0.88rem; color: #EADFC9; margin-bottom: 0.3rem;">Looking to sell on StyleFit?</h4>
+          <p style="font-size: 0.8rem; color: #8F887C;">Merchant accounts are issued by the StyleFit administrator. Customer accounts cannot open the merchant console.</p>
+          <p style="font-size: 0.8rem; color: #8F887C; margin-top: 0.5rem;">Running StyleFit on your own computer? The first time <code>npm start</code> runs, it creates a merchant login and prints it in the terminal (also saved in <code>data/FIRST-MERCHANT-LOGIN.txt</code>).</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p style="color: #7A7367;">&copy; 2026 StyleFit Merchant Solutions.</p>
+      <div style="display: flex; gap: 1.5rem;">
+        <a href="index.html" style="color: #A39D93;">Storefront</a>
+        <a href="owner-dashboard.html" style="color: #A39D93;">Dashboard</a>
+        <a href="settings.html" style="color: #A39D93;">Security</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

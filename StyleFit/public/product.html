@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — StyleFit</title>
+  <meta name="description" content="Explore garment fabrication, silhouettes, stock availability, and experience real-time AR fitting.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Global Header Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">StyleFit<span class="dot"></span></a>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="dashboard.html" class="nav-link active">Shop</a></li>
+          <li>
+            <a href="ar.html" class="nav-link nav-pill-ar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h20M12 2v20M5 5l14 14M5 19L19 5"></path>
+              </svg>
+              AR Try-On
+            </a>
+          </li>
+          <li><a href="orders.html" class="nav-link">Orders</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="owner-login.html" class="for-business-link">For Business</a>
+        <a href="login.html" class="btn btn-outline btn-sm btn-sign-in">Sign In</a>
+        <a href="cart.html" class="cart-icon-btn" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <button class="nav-toggle-btn" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <!-- Breadcrumb -->
+    <div class="container" style="padding-top: 1.5rem; font-size: 0.88rem; color: var(--text-muted);">
+      <a href="index.html">Home</a> &nbsp;/&nbsp; 
+      <a href="dashboard.html" id="breadcrumb-category">Dresses</a> &nbsp;/&nbsp; 
+      <span id="breadcrumb-product-name" style="color: var(--text-dark); font-weight: 600;">Olive Belted Silk Midi</span>
+    </div>
+
+    <!-- Product Detail Layout (Dynamically Filled by script.js via ?id=...) -->
+    <div class="container">
+      <div class="product-detail-grid">
+        <!-- Gallery Column -->
+        <div class="product-gallery">
+          <div class="product-main-view">
+            <img 
+              id="product-main-img" 
+              src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=1000&auto=format&fit=crop" 
+              alt="Garment High Resolution View"
+            >
+          </div>
+          <div class="product-thumb-strip">
+            <!-- Dynamically populated thumbnails -->
+          </div>
+        </div>
+
+        <!-- Info & Actions Column -->
+        <div class="product-info-panel">
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem;">
+              <span class="badge badge-olive">AR 3D Fitting Calibrated</span>
+              <!-- Live Stock Badge Container -->
+              <div id="product-stock-container">
+                <span class="stock-badge stock-in"><span class="dot"></span> In Stock (14 items available)</span>
+              </div>
+            </div>
+
+            <h1 id="product-title-heading" class="product-detail-title">Olive Belted Silk Midi Dress</h1>
+            
+            <div class="product-rating-box" style="margin-top: 0.5rem;">
+              <div class="stars">★★★★★</div>
+              <span style="font-weight: 700;">4.9</span>
+              <span style="color: var(--text-muted);">(128 verified boutique reviews)</span>
+            </div>
+          </div>
+
+          <div id="product-price-val" style="font-size: 1.8rem; font-weight: 700; color: var(--text-dark);">
+            $185.00
+          </div>
+
+          <p id="product-description-text" style="color: var(--text-muted); font-size: 1rem; line-height: 1.7;">
+            Cut on the bias from heavyweight 22-momme organic mulberry silk, this silhouette is engineered to drape effortlessly over natural curves. Includes a matching detachable sash belt, subtle side vent, and adjustable delicate straps.
+          </p>
+
+          <!-- Interactive Size Selector -->
+          <div class="size-selector-wrap">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <label class="form-label" style="font-size: 0.95rem;">
+                Select Size: <strong id="selected-size-label" style="color: var(--accent-olive);">M</strong>
+              </label>
+              <a href="fittingroom.html" class="link-styled" style="font-size: 0.85rem;">Check AR Size Match &rarr;</a>
+            </div>
+            
+            <div class="size-btn-group">
+              <button type="button" class="size-btn">XS</button>
+              <button type="button" class="size-btn">S</button>
+              <button type="button" class="size-btn active">M</button>
+              <button type="button" class="size-btn">L</button>
+              <button type="button" class="size-btn">XL</button>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="product-action-buttons">
+            <!-- Dynamic AR Try On CTA -->
+            <a id="btn-try-ar" href="ar.html?id=olive-silk-midi" class="btn btn-secondary btn-lg" style="box-shadow: 0 4px 15px rgba(241, 203, 209, 0.5);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              Try This Item In AR Studio
+            </a>
+
+            <!-- Add to Cart CTA (Becomes "Join Waitlist" when out of stock) -->
+            <button type="button" id="btn-add-to-cart" class="btn btn-primary btn-lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              Add to Cart
+            </button>
+          </div>
+
+          <!-- Accordion Style Details -->
+          <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; border-top: 1px solid var(--card-border); padding-top: 1.5rem;">
+            <div>
+              <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem;">Fabrication & Care</h4>
+              <p id="product-fabric-text" style="font-size: 0.88rem; color: var(--text-muted);">
+                100% Grade 6A Mulberry Silk. Dry clean or gentle hand wash cold. Line dry in shade.
+              </p>
+            </div>
+            <div>
+              <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem;">StyleFit TrueFit Guarantee</h4>
+              <p style="font-size: 0.88rem; color: var(--text-muted);">
+                If this garment does not fit exactly as rendered in the AR Studio, exchanges are 100% free with doorstep courier swap.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 StyleFit Inc. All rights reserved.</p>
+      <div style="display: flex; gap: 1.5rem;">
+        <a href="dashboard.html">Shop Catalog</a>
+        <a href="ar.html">Virtual AR Studio</a>
+        <a href="cart.html">View Cart</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

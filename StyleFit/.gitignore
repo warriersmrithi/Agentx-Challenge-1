@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Runtime data: SQLite database (contains accounts and orders) and uploaded images
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Test output
+test-results/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

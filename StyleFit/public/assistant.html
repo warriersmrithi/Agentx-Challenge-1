@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Assistant — StyleFit</title>
+  <meta name="description" content="An AI shopping assistant that finds the right product before you finish typing.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script src="script.js" defer></script>
+  <script src="assistant.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">StyleFit<span class="dot"></span></a>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="dashboard.html" class="nav-link">Shop</a></li>
+          <li><a href="assistant.html" class="nav-link active">Assistant</a></li>
+          <li>
+            <a href="ar.html" class="nav-link nav-pill-ar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M12 2v20M5 5l14 14M5 19L19 5"></path></svg>
+              AR Try-On
+            </a>
+          </li>
+          <li><a href="orders.html" class="nav-link">Orders</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="owner-login.html" class="for-business-link">For Business</a>
+        <a href="login.html" class="btn btn-outline btn-sm btn-sign-in">Sign In</a>
+        <a href="cart.html" class="cart-icon-btn" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <button class="nav-toggle-btn" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <div class="container as-head">
+      <span class="badge badge-olive">AgentX · Anticipatory Commerce</span>
+      <span class="as-connection" id="as-backend-status">Live StyleFit inventory</span>
+      <h1>Finds it before you finish typing</h1>
+      <p>Type a request (or speak it). The assistant reads words as they arrive, searches the same in-stock products shown in the Shop, and checks the final match against your full request. Corrections such as “size S, actually size M” are handled.</p>
+    </div>
+
+    <section class="container as-grid">
+      <!-- Left: input + live reading -->
+      <div class="as-card as-main">
+        <div class="as-status" id="as-status" role="status" aria-live="polite"></div>
+
+        <label class="as-label" for="as-input">Your request</label>
+        <div class="as-inputrow">
+          <input id="as-input" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="e.g. olive silk dress size M under two hundred" />
+          <button id="as-mic" class="btn btn-outline btn-sm" type="button" title="Speak your request" hidden>🎤 Speak</button>
+          <button id="as-reset" class="btn btn-outline btn-sm" type="button">Reset</button>
+        </div>
+        <p class="as-hint">Press <kbd>Enter</kbd> when you are done. The assistant starts working while you type.</p>
+
+        <div class="as-controls">
+          <select id="as-lang" class="as-select" aria-label="Speech language" hidden>
+            <option value="en-IN">English (India)</option>
+            <option value="hi-IN">Hindi</option>
+          </select>
+        </div>
+
+        <div class="as-examples">
+          <span class="as-label">Try an example</span>
+          <div class="chip-container" id="as-examples"></div>
+        </div>
+
+        <h2 class="as-h2">Words, as they arrive</h2>
+        <div id="as-words" class="as-words" aria-live="off"><span class="as-empty">Nothing yet. Start typing.</span></div>
+        <div id="as-savebar" class="as-savebar" hidden><div id="as-savefill"></div></div>
+        <p id="as-saveline" class="as-saveline"></p>
+      </div>
+
+      <!-- Right: filters + result -->
+      <aside class="as-side">
+        <div class="as-card">
+          <h2 class="as-h2">What it understands so far</h2>
+          <div class="as-slots" id="as-slots"></div>
+          <div class="as-conf"><span>Confidence</span><div class="as-meter"><div id="as-meterfill"></div></div></div>
+          <dl class="as-stats">
+            <div><dt>Words read</dt><dd id="st-words">0</dd></div>
+            <div><dt>Searches</dt><dd id="st-search">0</dd></div>
+            <div><dt>Commit policy</dt><dd id="st-mode">Cautious</dd></div>
+          </dl>
+        </div>
+
+        <div class="as-card as-result" id="as-result">
+          <h2 class="as-h2">Result</h2>
+          <div id="as-product" class="as-empty">Start typing or choose an example to see matching StyleFit items.</div>
+        </div>
+        <p class="as-note">Recommendations come from StyleFit's live product list, use each item's store image, and link directly to its existing Shop page. Out-of-stock products are not recommended.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 StyleFit Inc. All rights reserved.</p>
+        <div style="display: flex; gap: 1.5rem;"><a href="index.html">Home</a><a href="dashboard.html">Shop</a><a href="cart.html">Cart</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

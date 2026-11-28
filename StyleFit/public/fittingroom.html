@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Fitting Room Analysis — StyleFit</title>
+  <meta name="description" content="View your AI-calibrated fit analysis, ease measurements, and curated styling pairings with StyleFit.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Global Header Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">StyleFit<span class="dot"></span></a>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="dashboard.html" class="nav-link">Shop</a></li>
+          <li>
+            <a href="ar.html" class="nav-link nav-pill-ar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h20M12 2v20M5 5l14 14M5 19L19 5"></path>
+              </svg>
+              AR Try-On
+            </a>
+          </li>
+          <li><a href="orders.html" class="nav-link">Orders</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="owner-login.html" class="for-business-link">For Business</a>
+        <a href="login.html" class="btn btn-outline btn-sm btn-sign-in">Sign In</a>
+        <a href="cart.html" class="cart-icon-btn" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <button class="nav-toggle-btn" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <div class="container" style="padding-top: 2.5rem;">
+      <!-- Fit Result Hero Card -->
+      <div class="fit-result-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.5rem;">
+          <div>
+            <div class="fit-header-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              True to size for you (98% Match)
+            </div>
+            <h1 style="font-family: var(--font-serif); font-size: 2.5rem; margin-bottom: 0.5rem;">
+              Fit Report: Olive Belted Silk Midi Dress
+            </h1>
+            <p style="color: var(--text-muted); font-size: 1.05rem; max-width: 650px;">
+              Based on your AR mesh scan, <strong>Size Medium (M)</strong> provides your optimal silhouette balance: tailored through the shoulders and waist with gentle movement through the hips.
+            </p>
+          </div>
+
+          <div style="display: flex; gap: 0.8rem; align-items: center;">
+            <a href="ar.html" class="btn btn-outline btn-sm">
+              &larr; Re-scan in AR
+            </a>
+            <a href="cart.html" class="btn btn-primary btn-sm" data-add-to-cart="olive-silk-midi" data-size="M" data-go-to-cart>
+              Add Size M to Cart &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Metric Grid -->
+        <div class="fit-metrics-grid">
+          <div class="fit-metric-item">
+            <h4>Bust Fit</h4>
+            <div class="val">Exact Fit</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem;">+0.8 in comfortable ease</p>
+          </div>
+          <div class="fit-metric-item">
+            <h4>Waist Drape</h4>
+            <div class="val">Sculpted</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem;">Detachable sash cinch</p>
+          </div>
+          <div class="fit-metric-item">
+            <h4>Hip Ease</h4>
+            <div class="val">Fluid A-Line</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem;">Zero restriction on bias cut</p>
+          </div>
+          <div class="fit-metric-item">
+            <h4>Hemline Drop</h4>
+            <div class="val">Mid-Calf</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem;">Optimal for 5'6" to 5'9"</p>
+          </div>
+        </div>
+
+        <!-- Interactive Fit Guarantee Notice -->
+        <div style="background: rgba(110, 115, 80, 0.08); border-radius: var(--radius-md); padding: 1.2rem; border-left: 4px solid var(--accent-olive); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+          <div style="font-size: 0.92rem; color: var(--text-dark);">
+            <strong>StyleFit TrueFit Guarantee:</strong> If this dress fits less than perfectly upon delivery, swap it immediately with 1-click free doorstep courier exchange.
+          </div>
+          <a href="cart.html" class="btn btn-dark btn-sm" data-add-to-cart="olive-silk-midi" data-size="M" data-go-to-cart>Proceed with Size M</a>
+        </div>
+      </div>
+
+      <!-- Complete the Look Section -->
+      <section style="margin-bottom: 4rem;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem;">
+          <div>
+            <span class="badge badge-pink" style="margin-bottom: 0.5rem;">Stylist Recommendations</span>
+            <h2 style="font-family: var(--font-serif); font-size: 2rem;">Complete the Look</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Hand-selected accents designed to harmonize with the Olive Belted Silk Midi</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-toast="These accessories are not in the StyleFit shop catalogue yet, so they cannot be added to your cart.">
+            Add All 3 to Cart
+          </button>
+        </div>
+
+        <div class="product-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <!-- Mini Look 1: Shoes -->
+          <article class="product-card">
+            <div class="product-media" style="aspect-ratio: 1/1;">
+              <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=800&auto=format&fit=crop" alt="Sculpted Leather Mules">
+            </div>
+            <div class="product-info">
+              <span class="product-category">Footwear</span>
+              <h3 class="product-title" style="font-size: 1.1rem;">Sculpted Leather Mules</h3>
+              <p class="product-subtitle">Butter-soft Italian nappa with architectural heel</p>
+              <div class="product-meta-row">
+                <span class="product-price">$145.00</span>
+                <button class="btn btn-secondary btn-sm" data-toast="This accessory is not in the shop catalogue yet, so it cannot be added to your cart.">Add to Bag</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Mini Look 2: Handbag -->
+          <article class="product-card">
+            <div class="product-media" style="aspect-ratio: 1/1;">
+              <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=800&auto=format&fit=crop" alt="Woven Leather Shoulder Bag">
+            </div>
+            <div class="product-info">
+              <span class="product-category">Accessories</span>
+              <h3 class="product-title" style="font-size: 1.1rem;">Woven Leather Shoulder Bag</h3>
+              <p class="product-subtitle">Artisanal braided texture with magnetic closure</p>
+              <div class="product-meta-row">
+                <span class="product-price">$160.00</span>
+                <button class="btn btn-secondary btn-sm" data-toast="This accessory is not in the shop catalogue yet, so it cannot be added to your cart.">Add to Bag</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Mini Look 3: Jewelry -->
+          <article class="product-card">
+            <div class="product-media" style="aspect-ratio: 1/1;">
+              <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=800&auto=format&fit=crop" alt="Chunky Organic Gold Hoops">
+            </div>
+            <div class="product-info">
+              <span class="product-category">Jewelry</span>
+              <h3 class="product-title" style="font-size: 1.1rem;">Chunky Organic Gold Hoops</h3>
+              <p class="product-subtitle">18k gold vermeil with subtle molten finish</p>
+              <div class="product-meta-row">
+                <span class="product-price">$65.00</span>
+                <button class="btn btn-secondary btn-sm" data-toast="This accessory is not in the shop catalogue yet, so it cannot be added to your cart.">Add to Bag</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 StyleFit Inc. All rights reserved.</p>
+      <div style="display: flex; gap: 1.5rem;">
+        <a href="dashboard.html">Shop Catalog</a>
+        <a href="ar.html">AR Studio</a>
+        <a href="cart.html">View Cart</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

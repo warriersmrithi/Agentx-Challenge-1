@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Catalog — StyleFit Wardrobe</title>
+  <meta name="description" content="Browse the complete StyleFit wardrobe catalog. Try any silhouette instantly with our AR studio.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Global Header Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">StyleFit<span class="dot"></span></a>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="dashboard.html" class="nav-link active">Shop</a></li>
+          <li><a href="assistant.html" class="nav-link">Assistant</a></li>
+          <li>
+            <a href="ar.html" class="nav-link nav-pill-ar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h20M12 2v20M5 5l14 14M5 19L19 5"></path>
+              </svg>
+              AR Try-On
+            </a>
+          </li>
+          <li><a href="orders.html" class="nav-link">Orders</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="owner-login.html" class="for-business-link">For Business</a>
+        <a href="login.html" class="btn btn-outline btn-sm btn-sign-in">Sign In</a>
+        <a href="cart.html" class="cart-icon-btn" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <button class="nav-toggle-btn" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <!-- Catalog Header -->
+    <div class="container" style="padding-top: 3rem; padding-bottom: 2rem;">
+      <span class="badge badge-olive" style="margin-bottom: 0.75rem;">Spring / Summer Capsule</span>
+      <h1 style="font-family: var(--font-serif); font-size: 2.8rem; margin-bottom: 0.5rem;">Curated Shopping Catalog</h1>
+      <p style="color: var(--text-muted); font-size: 1.05rem; max-width: 620px;">
+        Every garment is 3D-scanned and calibrated for augmented reality fitting. Click any item's details to view live stock availability and fabric specifications.
+      </p>
+    </div>
+
+    <!-- Category Filter Chips (built from the live catalogue by script.js) -->
+    <section class="container" style="margin-bottom: 3rem; position: sticky; top: 80px; z-index: 500; background: var(--bg-beige); padding-top: 0.5rem; padding-bottom: 0.8rem;">
+      <div class="chip-container" id="catalog-chips" role="toolbar" aria-label="Filter by category">
+        <button class="chip active" data-filter="all" type="button" aria-pressed="true">All Garments</button>
+      </div>
+    </section>
+
+    <!-- Catalogue sections are rendered from /api/products so new and edited products appear immediately -->
+    <div id="catalog-root" aria-live="polite">
+      <div class="container"><p class="loading-line">Loading the latest catalogue...</p></div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 StyleFit Inc. All rights reserved.</p>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="index.html">Home</a>
+          <a href="ar.html">AR Studio</a>
+          <a href="cart.html">Cart</a>
+          <a href="settings.html">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

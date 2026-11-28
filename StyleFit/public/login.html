@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Sign In — StyleFit Fashion Studio</title>
+  <meta name="description" content="Sign in to your StyleFit account to access your saved AR measurements, wishlist, and order history.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Global Header Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">StyleFit<span class="dot"></span></a>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="dashboard.html" class="nav-link">Shop</a></li>
+          <li><a href="ar.html" class="nav-link nav-pill-ar">AR Try-On</a></li>
+          <li><a href="orders.html" class="nav-link">Orders</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="owner-login.html" class="for-business-link">For Business</a>
+        <a href="cart.html" class="cart-icon-btn" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <button class="nav-toggle-btn" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <!-- Non-Generic Editorial Split-Screen Auth Layout -->
+    <div class="auth-editorial-container">
+      <div class="auth-editorial-layout">
+        <!-- Column 1: Magazine Editorial Visual -->
+        <div class="editorial-visual-col">
+          <img 
+            src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop" 
+            alt="Editorial Runway Haute Couture Model" 
+            class="editorial-visual-bg"
+          >
+          <div class="editorial-visual-overlay"></div>
+
+          <div class="editorial-visual-content">
+            <div>
+              <span class="editorial-hero-tag">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="12" cy="12" r="10"></circle>
+                </svg>
+                Spring / Summer 2026 Lookbook
+              </span>
+              <h2 class="editorial-headline">
+                The Architecture of <em>Modern Silhouette</em>
+              </h2>
+              <p style="font-size: 1.05rem; line-height: 1.6; opacity: 0.9; max-width: 480px;">
+                Experience personal couture precision. Our AR engine calculates body drape, tension, and ease before a single stitch reaches your wardrobe.
+              </p>
+            </div>
+
+            <div class="editorial-quote-badge">
+              <p>"StyleFit's live augmented reality try-on is the first virtual fitting room that truly understands how fabric breathes and falls."</p>
+              <span>— French Fashion Gazette &bull; Verified Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Warm Boutique Client Form -->
+        <div class="editorial-form-col">
+          <div class="editorial-form-header">
+            <span class="editorial-badge">Private Client Access</span>
+            <h1 class="editorial-title">Welcome to Atelier</h1>
+            <p class="editorial-subtitle">Sign in to load your saved AR measurements & curated bags.</p>
+          </div>
+
+          <!-- Google Identity Services sign-in (verified by the server) -->
+          <div class="google-signin-block" data-google-signin data-google-context="signin" style="margin-bottom: 1.8rem;">
+            <!-- Google renders its official button here when GOOGLE_CLIENT_ID is configured on the server -->
+            <div class="google-button-slot" data-google-button hidden></div>
+            <button type="button" class="btn-social" data-google-fallback style="width: 100%; padding: 0.85rem; border-color: rgba(110,115,80,0.25);">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/>
+              </svg>
+              Continue with Google
+            </button>
+            <p class="google-signin-hint">Opens Google's own sign-in window. If nothing happens, allow pop-ups for this site.</p>
+            <p class="form-status" data-google-status role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="auth-divider">
+            <span>Or client email sign in</span>
+          </div>
+
+          <!-- Customer Login Form -->
+          <form id="login-form" novalidate>
+            <p class="form-status" id="login-status" role="alert"></p>
+            <div class="form-group">
+              <label class="form-label" for="login-email">Registered Email</label>
+              <input 
+                type="email" 
+                id="login-email" 
+                class="form-input" 
+                name="email"
+                autocomplete="email"
+                placeholder="your.name@example.com" 
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="login-password">Password</label>
+              <div class="password-container">
+                <input 
+                  type="password" 
+                  id="login-password" 
+                  class="form-input" 
+                  name="password"
+                  autocomplete="current-password"
+                  placeholder="Enter your password" 
+                  required
+                >
+                <button type="button" class="pw-toggle" aria-label="Toggle password visibility">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row-between">
+              <span class="text-muted-sm">Signed-in sessions are kept securely by the server.</span>
+              <a href="forgot-password.html" class="link-styled">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-bottom: 1.5rem;">
+              Sign In to StyleFit &rarr;
+            </button>
+          </form>
+
+          <div style="font-size: 0.92rem; color: var(--text-muted); text-align: center;">
+            New to StyleFit? <a href="signup.html" class="link-styled">Create bespoke client account</a>
+          </div>
+
+          <div style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem;">
+            <span style="color: var(--text-muted);">Boutique / Store Partner?</span>
+            <a href="owner-login.html" class="link-styled">Access Merchant Console &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 StyleFit Inc. All rights reserved.</p>
+      <div style="display: flex; gap: 1.5rem;">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Shop Catalog</a>
+        <a href="settings.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

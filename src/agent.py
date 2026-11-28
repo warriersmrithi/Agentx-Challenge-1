@@ -1,7 +1,8 @@
 """Streaming anticipatory commerce agent for the AgentX Challenge 1 harness.
 
-The local catalogue is used through the harness search tool. No Rezolve endpoint
-is configured because the supplied materials do not document one.
+The local catalogue is used through the harness search tool. The team reports a
+later competition clarification that Rezolve Labs use is not required; see the
+repository's competition-clarification note for the conflict with the older brief.
 """
 from __future__ import annotations
 
@@ -44,7 +45,7 @@ ALIASES = {
 SIZE_ALIASES = {
     "extra small": "XS", "x small": "XS", "small": "S", "medium": "M",
     "med": "M", "large": "L", "extra large": "XL", "x large": "XL",
-    "double xl": "XXL", "2xl": "XXL", "xx large": "XXL",
+    "xs": "XS", "xl": "XL", "double xl": "XXL", "2xl": "XXL", "xxl": "XXL", "xx large": "XXL",
     "double extra large": "XXL",
 }
 HINDI_COLOURS = {"kaala": "black", "kala": "black", "safed": "white",

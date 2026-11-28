@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preferences & Settings — StyleFit</title>
+  <meta name="description" content="Manage your display theme, notification preferences, AR 3D measurement storage, and regional currency settings.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Global Header Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">StyleFit<span class="dot"></span></a>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="dashboard.html" class="nav-link">Shop</a></li>
+          <li>
+            <a href="ar.html" class="nav-link nav-pill-ar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h20M12 2v20M5 5l14 14M5 19L19 5"></path>
+              </svg>
+              AR Try-On
+            </a>
+          </li>
+          <li><a href="orders.html" class="nav-link">Orders</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="owner-login.html" class="for-business-link">For Business</a>
+        <a href="login.html" class="btn btn-outline btn-sm btn-sign-in">Sign In</a>
+        <a href="cart.html" class="cart-icon-btn" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <button class="nav-toggle-btn" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <div class="container" style="padding-top: 2.5rem; max-width: 900px;">
+      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem;">
+        <a href="profile.html" class="link-styled" style="font-size: 0.9rem;">&larr; Back to Profile</a>
+      </div>
+
+      <h1 style="font-family: var(--font-serif); font-size: 2.5rem; margin-bottom: 0.5rem;">Account Preferences</h1>
+      <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 2.5rem;">
+        Customize your experience, AR privacy controls, and regional options.
+      </p>
+
+      <!-- 1. Display & Experience Card -->
+      <div class="card" style="margin-bottom: 2rem;">
+        <h2 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 1rem;">Display & Fitting Engine</h2>
+
+        <!-- Dark Mode Toggle -->
+        <div class="toggle-switch-row">
+          <div class="toggle-info">
+            <h4>Dark Mode</h4>
+            <p>Switch between warm editorial beige and deep charcoal night mode.</p>
+          </div>
+          <div class="toggle-switch" data-setting="dark-mode" role="switch" aria-checked="false" tabindex="0"></div>
+        </div>
+
+        <!-- Save AR Measurements Toggle -->
+        <div class="toggle-switch-row">
+          <div class="toggle-info">
+            <h4>Save AR 3D Measurements</h4>
+            <p>Automatically remember calibrated bust, waist, and inseam metrics for 1-click sizing.</p>
+          </div>
+          <div class="toggle-switch active" data-setting="measurements" role="switch" aria-checked="true" tabindex="0"></div>
+        </div>
+      </div>
+
+      <!-- 2. Notifications Card -->
+      <div class="card" style="margin-bottom: 2rem;">
+        <h2 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 1rem;">Notification Channels</h2>
+
+        <!-- Push Notifications Toggle -->
+        <div class="toggle-switch-row">
+          <div class="toggle-info">
+            <h4>Push Notifications</h4>
+            <p>Live courier delivery updates and real-time shipping milestones.</p>
+          </div>
+          <div class="toggle-switch active" data-setting="notifications" role="switch" aria-checked="true" tabindex="0"></div>
+        </div>
+
+        <!-- Email Updates Toggle -->
+        <div class="toggle-switch-row">
+          <div class="toggle-info">
+            <h4>Email Newsletters & Private Sales</h4>
+            <p>Seasonal capsule previews and private member markdown invitations.</p>
+          </div>
+          <div class="toggle-switch active" data-setting="email" role="switch" aria-checked="true" tabindex="0"></div>
+        </div>
+      </div>
+
+      <!-- 3. Region & Localization Card -->
+      <div class="card" style="margin-bottom: 2.5rem;">
+        <h2 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 1.5rem;">Region & Localization</h2>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="setting-lang">Language Preference</label>
+            <select id="setting-lang" class="form-input" style="appearance: auto;">
+              <option value="en" selected>English (United States)</option>
+              <option value="fr">Français (France)</option>
+              <option value="es">Español (España)</option>
+              <option value="de">Deutsch (Deutschland)</option>
+              <option value="it">Italiano (Italia)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="setting-currency">Display Currency</label>
+            <select id="setting-currency" class="form-input" style="appearance: auto;">
+              <option value="usd" selected>USD ($) — United States Dollar</option>
+              <option value="eur">EUR (€) — Euro</option>
+              <option value="gbp">GBP (£) — British Pound</option>
+              <option value="jpy">JPY (¥) — Japanese Yen</option>
+              <option value="cad">CAD ($) — Canadian Dollar</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions CTA -->
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <button type="button" id="btn-save-settings" class="btn btn-primary btn-lg">
+          Save Preferences
+        </button>
+        <a href="profile.html" class="btn btn-outline btn-lg">
+          Cancel
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 StyleFit Inc. All rights reserved.</p>
+      <div style="display: flex; gap: 1.5rem;">
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="settings.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

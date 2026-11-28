@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleFit — Elevate Your Style with Precision AR Try-On</title>
+  <meta name="description" content="Discover curated fashion collections tailored to your silhouette with real-time AR try-on technology.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Global Header Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        StyleFit<span class="dot"></span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="dashboard.html" class="nav-link">Shop</a></li>
+          <li><a href="assistant.html" class="nav-link">Assistant</a></li>
+          <li>
+            <a href="ar.html" class="nav-link nav-pill-ar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h20M12 2v20M5 5l14 14M5 19L19 5"></path>
+              </svg>
+              AR Try-On
+            </a>
+          </li>
+          <li><a href="orders.html" class="nav-link">Orders</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="owner-login.html" class="for-business-link">For Business</a>
+        <a href="login.html" class="btn btn-outline btn-sm btn-sign-in">Sign In</a>
+        <a href="cart.html" class="cart-icon-btn" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" style="display: none;">0</span>
+        </a>
+        <button class="nav-toggle-btn" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <span class="hero-eyebrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="10"></circle>
+              </svg>
+              Next-Gen Fashion Studio
+            </span>
+            <h1 class="hero-title">
+              Elevate Your Style with <em>StyleFit</em>
+            </h1>
+            <p class="hero-desc">
+              Experience seamless wardrobe curation powered by live augmented reality fitting. Discover high-end silhouettes crafted from mindful fabrics, matched precisely to your true shape.
+            </p>
+            <div class="hero-cta-group">
+              <a href="dashboard.html" class="btn btn-primary btn-lg">Explore Collection</a>
+              <a href="ar.html" class="btn btn-secondary btn-lg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Launch AR Studio
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-media-wrapper">
+            <div class="hero-media-card">
+              <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop" alt="High Fashion Editorial Model">
+            </div>
+            <div class="hero-floating-tag">
+              <div class="icon-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.5h-2v-2h2zm0-4h-2V7h2z"></path>
+                </svg>
+              </div>
+              <div>
+                <h4>99.4% Fit Accuracy</h4>
+                <p>Calculated via 3D Body Mesh</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filter Chips -->
+    <section class="container" style="margin-bottom: 2.5rem;">
+      <div class="chip-container">
+        <button class="chip active" data-filter="all">All Styles</button>
+        <button class="chip" data-filter="dresses">Dresses</button>
+        <button class="chip" data-filter="tops">Tops & Knits</button>
+        <button class="chip" data-filter="pants">Pants & Jeans</button>
+        <button class="chip" data-filter="skirts">Skirts</button>
+        <button class="chip" data-filter="outerwear">Outerwear</button>
+      </div>
+    </section>
+
+    <!-- Section 1: Trending Now -->
+    <section class="container catalog-section" data-section-category="dresses" style="margin-bottom: 4rem;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem;">
+        <div>
+          <span class="badge badge-olive" style="margin-bottom: 0.5rem;">Curated Picks</span>
+          <h2 style="font-family: var(--font-serif); font-size: 2rem;">Trending Silhouettes</h2>
+        </div>
+        <a href="dashboard.html" class="link-styled">View all 15+ styles &rarr;</a>
+      </div>
+
+      <div class="product-grid">
+        <!-- Product 1: Olive Belted Silk Midi -->
+        <article class="product-card" data-category="dresses">
+          <div class="product-media">
+            <span class="product-ar-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"></circle></svg>
+              AR Ready
+            </span>
+            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=800&auto=format&fit=crop" alt="Silk Slip Midi Dress">
+            <div class="product-quick-actions">
+              <a href="ar.html?id=olive-silk-midi" class="btn btn-secondary btn-sm btn-full">Try In AR</a>
+              <a href="product.html?id=olive-silk-midi" class="btn btn-dark btn-sm">Details</a>
+            </div>
+          </div>
+          <div class="product-info">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <span class="product-category">Dresses</span>
+              <span class="stock-badge stock-in"><span class="dot"></span> 14 in stock</span>
+            </div>
+            <h3 class="product-title"><a href="product.html?id=olive-silk-midi">Olive Belted Silk Midi</a></h3>
+            <p class="product-subtitle">100% mulberry silk with gentle hourglass taper</p>
+            <div class="product-meta-row">
+              <span class="product-price">$185.00</span>
+              <a href="product.html?id=olive-silk-midi" class="btn btn-outline btn-sm">Details & Fit</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2: Linen Tiered Sundress -->
+        <article class="product-card" data-category="dresses">
+          <div class="product-media">
+            <span class="product-ar-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"></circle></svg>
+              AR Ready
+            </span>
+            <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop" alt="Linen Tiered Sundress">
+            <div class="product-quick-actions">
+              <a href="ar.html?id=linen-tiered-sundress" class="btn btn-secondary btn-sm btn-full">Try In AR</a>
+              <a href="product.html?id=linen-tiered-sundress" class="btn btn-dark btn-sm">Details</a>
+            </div>
+          </div>
+          <div class="product-info">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <span class="product-category">Dresses</span>
+              <span class="stock-badge stock-low"><span class="dot"></span> Only 3 left!</span>
+            </div>
+            <h3 class="product-title"><a href="product.html?id=linen-tiered-sundress">Linen Tiered Sundress</a></h3>
+            <p class="product-subtitle">Breezy organic french linen with subtle smocking</p>
+            <div class="product-meta-row">
+              <span class="product-price">$142.00</span>
+              <a href="product.html?id=linen-tiered-sundress" class="btn btn-outline btn-sm">Details & Fit</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 3: Classic Storm Trench -->
+        <article class="product-card" data-category="outerwear">
+          <div class="product-media">
+            <span class="product-ar-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"></circle></svg>
+              AR Ready
+            </span>
+            <img src="https://images.unsplash.com/photo-1544441893-675973e31985?q=80&w=800&auto=format&fit=crop" alt="Classic Double Breasted Trench">
+            <div class="product-quick-actions">
+              <a href="ar.html?id=classic-storm-trench" class="btn btn-secondary btn-sm btn-full">Try In AR</a>
+              <a href="product.html?id=classic-storm-trench" class="btn btn-dark btn-sm">Details</a>
+            </div>
+          </div>
+          <div class="product-info">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <span class="product-category">Outerwear</span>
+              <span class="stock-badge stock-in"><span class="dot"></span> 6 in stock</span>
+            </div>
+            <h3 class="product-title"><a href="product.html?id=classic-storm-trench">Classic Storm Trench Coat</a></h3>
+            <p class="product-subtitle">Weatherproof twill with relaxed raglan sleeves</p>
+            <div class="product-meta-row">
+              <span class="product-price">$265.00 <span class="original">$310.00</span></span>
+              <a href="product.html?id=classic-storm-trench" class="btn btn-outline btn-sm">Details & Fit</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Promotional Banner Section -->
+    <section class="container">
+      <div class="promo-banner">
+        <div>
+          <span class="promo-tag">Limited Season Offer</span>
+          <h2 class="promo-title">Spring Collection 30% Off</h2>
+          <p class="promo-subtitle">
+            Refresh your seasonal wardrobe with sustainable silks, relaxed linens, and architectural outerwear.
+          </p>
+          <div class="promo-code-box">
+            <span>Use Code at Checkout:</span>
+            <span class="promo-code">SPRING30</span>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <a href="dashboard.html" class="btn btn-secondary btn-lg">Shop The Sale</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: AR-Ready Essentials -->
+    <section class="container catalog-section" data-section-category="tops" style="margin-bottom: 4.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem;">
+        <div>
+          <span class="badge badge-pink" style="margin-bottom: 0.5rem;">Interactive Wardrobe</span>
+          <h2 style="font-family: var(--font-serif); font-size: 2rem;">AR-Ready Essentials</h2>
+        </div>
+        <a href="ar.html" class="link-styled">Launch Fitting Studio &rarr;</a>
+      </div>
+
+      <div class="product-grid">
+        <!-- Product 4: Ribbed Knit Tee -->
+        <article class="product-card" data-category="tops">
+          <div class="product-media">
+            <span class="product-ar-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"></circle></svg>
+              AR Ready
+            </span>
+            <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=800&auto=format&fit=crop" alt="Ribbed Organic Knit Tee">
+            <div class="product-quick-actions">
+              <a href="ar.html?id=ribbed-knit-tee" class="btn btn-secondary btn-sm btn-full">Try In AR</a>
+              <a href="product.html?id=ribbed-knit-tee" class="btn btn-dark btn-sm">Details</a>
+            </div>
+          </div>
+          <div class="product-info">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <span class="product-category">Tops</span>
+              <span class="stock-badge stock-in"><span class="dot"></span> 22 in stock</span>
+            </div>
+            <h3 class="product-title"><a href="product.html?id=ribbed-knit-tee">Ribbed Fine Knit Tee</a></h3>
+            <p class="product-subtitle">Superfine organic cotton with delicate micro-rib</p>
+            <div class="product-meta-row">
+              <span class="product-price">$68.00</span>
+              <a href="product.html?id=ribbed-knit-tee" class="btn btn-outline btn-sm">Details & Fit</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 5: Pleated Wide Leg Trouser -->
+        <article class="product-card" data-category="pants">
+          <div class="product-media">
+            <span class="product-ar-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"></circle></svg>
+              AR Ready
+            </span>
+            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=800&auto=format&fit=crop" alt="High Waisted Wide Leg Trousers">
+            <div class="product-quick-actions">
+              <a href="ar.html?id=pleated-wide-leg-trouser" class="btn btn-secondary btn-sm btn-full">Try In AR</a>
+              <a href="product.html?id=pleated-wide-leg-trouser" class="btn btn-dark btn-sm">Details</a>
+            </div>
+          </div>
+          <div class="product-info">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <span class="product-category">Pants & Jeans</span>
+              <span class="stock-badge stock-in"><span class="dot"></span> 11 in stock</span>
+            </div>
+            <h3 class="product-title"><a href="product.html?id=pleated-wide-leg-trouser">Pleated Wide Leg Trouser</a></h3>
+            <p class="product-subtitle">High rise silhouette with fluid draped leg</p>
+            <div class="product-meta-row">
+              <span class="product-price">$155.00</span>
+              <a href="product.html?id=pleated-wide-leg-trouser" class="btn btn-outline btn-sm">Details & Fit</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 6: Bias Cut Satin Midi Skirt -->
+        <article class="product-card" data-category="skirts">
+          <div class="product-media">
+            <span class="product-ar-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"></circle></svg>
+              AR Ready
+            </span>
+            <img src="https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?q=80&w=800&auto=format&fit=crop" alt="Bias Cut Satin Midi Skirt">
+            <div class="product-quick-actions">
+              <a href="ar.html?id=bias-cut-satin-midi" class="btn btn-secondary btn-sm btn-full">Try In AR</a>
+              <a href="product.html?id=bias-cut-satin-midi" class="btn btn-dark btn-sm">Details</a>
+            </div>
+          </div>
+          <div class="product-info">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <span class="product-category">Skirts</span>
+              <span class="stock-badge stock-in"><span class="dot"></span> 12 in stock</span>
+            </div>
+            <h3 class="product-title"><a href="product.html?id=bias-cut-satin-midi">Bias Cut Satin Midi Skirt</a></h3>
+            <p class="product-subtitle">Effortless champagne drape with elasticated waist</p>
+            <div class="product-meta-row">
+              <span class="product-price">$118.00</span>
+              <a href="product.html?id=bias-cut-satin-midi" class="btn btn-outline btn-sm">Details & Fit</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Value Propositions -->
+    <section class="container">
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <h3>Augmented Reality Sizing</h3>
+          <p>Eliminate sizing guesswork. Our camera scanner analyzes your posture and provides a guaranteed size match.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3>Conscious Craftsmanship</h3>
+          <p>Sustainably milled silks, organic cottons, and traceable European wool tailored in small, ethical batches.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </div>
+          <h3>Complimentary Exchanges</h3>
+          <p>Free express delivery on all orders over $150, paired with 30-day effortless doorstep returns.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand-logo" style="margin-bottom: 1rem;">StyleFit<span class="dot"></span></a>
+          <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; max-width: 280px;">
+            Redefining online fashion through precision virtual try-on and timeless, mindful design.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="dashboard.html">Full Catalog</a></li>
+            <li><a href="ar.html">Virtual AR Studio</a></li>
+            <li><a href="fittingroom.html">Fitting Room</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul class="footer-links">
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="signup.html">Create Account</a></li>
+            <li><a href="orders.html">Track Order</a></li>
+            <li><a href="profile.html">My Profile</a></li>
+            <li><a href="settings.html">Settings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>For Business</h4>
+          <ul class="footer-links">
+            <li><a href="owner-login.html">Store Owner Login</a></li>
+            <li><a href="owner-dashboard.html">Merchant Portal</a></li>
+            <li><a href="owner-dashboard.html">AR Integration SDK</a></li>
+            <li><a href="owner-dashboard.html">Brand Partnerships</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem;">
+            Receive exclusive early access to new collections and seasonal private sales.
+          </p>
+          <form data-newsletter-form style="display: flex; gap: 0.5rem;">
+            <label for="newsletter-email" class="visually-hidden">Email address</label>
+            <input type="email" id="newsletter-email" name="email" placeholder="Enter your email" required class="form-input" style="padding: 0.6rem 0.8rem; font-size: 0.88rem;">
+            <button type="submit" class="btn btn-primary btn-sm">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 StyleFit Inc. All rights reserved. Designed for modern living.</p>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="settings.html">Privacy Policy</a>
+          <a href="settings.html">Terms of Service</a>
+          <a href="settings.html">Cookie Preferences</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
