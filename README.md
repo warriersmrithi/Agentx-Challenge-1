@@ -60,7 +60,7 @@ Open <http://localhost:3000/assistant.html>, enter a request, then press Enter. 
 - `docs/abstract.md`, `docs/architecture.md`, and `docs/demo-plan.md`: Round 1 materials.
 - `docs/benchmark-instructions.md`: commands to rerun the benchmark and tests.
 - `docs/capabilities-used.md`: components used and the unresolved Rezolve rule.
-- `round1_submission/`: copies of the written materials and results for the Google Drive folder.
+- `round1_submission/`: copies of the written materials and results, plus the A and L video script in DOCX and PDF format.
 - `StyleFit/public/assistant.html`: browser demo page.
 - `StyleFit/assistant/agent_server.py` and `store_agent.py`: bridge and search logic for the shop demo.
 

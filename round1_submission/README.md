@@ -2,7 +2,7 @@
 
 This folder has the written materials and public benchmark output for the Google Drive submission.
 
-It includes the abstract, architecture note, capability statement, benchmark and test instructions, per-request results, and a timed demo plan. The abstract is under 500 words.
+It includes the abstract, architecture note, capability statement, benchmark and test instructions, per-request results, and a timed demo plan. The speaker-by-speaker video script and shot guide are in `three_minute_video_script.docx` and `three_minute_video_script.pdf`. The abstract is under 500 words.
 
 Before submitting:
 
