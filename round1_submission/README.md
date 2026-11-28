@@ -1,15 +1,15 @@
-# AgentX Challenge 1 — Round 1 submission folder
+# Round 1 submission files
 
-Written and benchmark materials for the single Google Drive submission folder.
+This folder has the written materials and public benchmark output for the Google Drive submission.
 
-Included: abstract, one-page architecture note, capability status, reproducible benchmark/test instructions, public dev-set summary and per-request output, and a timed three-minute demo script.
+It includes the abstract, architecture note, capability statement, benchmark and test instructions, per-request results, and a timed demo plan. The abstract is under 500 words.
 
-Still required before submitting:
-1. Record and add the actual three-minute demo video as `demo-video.mp4`.
-2. Confirm the Rezolve Labs rule in the official portal's Doubt section. The supplied brief says it is required; the team reports a later clarification saying it was omitted. This project uses no Rezolve API.
-3. Push the final local changes to GitHub and confirm the repository link opens to the latest code.
-4. Upload this folder and the video to one Google Drive folder, then submit that folder link as the team leader.
+Before submitting:
 
-Repository URL: https://github.com/abhiramkmarar/AgentX-Challenge1
+1. Record the actual three-minute demo and add it here as `demo-video.mp4`.
+2. Check the Rezolve rule in the official competition portal. The supplied brief says it is required; the team reports an organizer later said it was dropped. This project does not use a Rezolve service.
+3. Upload this folder and the video to one Google Drive folder, then submit that folder link as the team leader.
 
-Benchmark measured 27 November 2026 with the supplied evaluator: 300 requests, 79.0% accuracy (52.7% baseline), score 31.6 (20.0 baseline), zero wrong commits, 1.00 searches/request, and 0.00 average early words. Six unit tests pass. These results are from the public development set; they do not predict hidden-set performance.
+The latest code is at <https://github.com/abhiramkmarar/AgentX-Challenge1>.
+
+The 27 November 2026 run on 300 public requests scored 31.6 with 79.0% accuracy. The baseline scored 20.0 with 52.7% accuracy. There were zero wrong commits and one search per request on average. Average earliness was 0.00 words, so the results do not show an early recommendation advantage. Six unit tests passed. These public-set results do not predict hidden-set performance.

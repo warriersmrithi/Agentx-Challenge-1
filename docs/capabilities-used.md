@@ -1,13 +1,13 @@
-# Commerce capabilities used
+# Capabilities used
 
 ## Rezolve Labs
 
-**Used: none.** The supplied competition brief says at least one Rezolve Labs capability is mandatory. The team reports an organizer clarification on 26 November 2026 that this requirement was omitted. The current Techfest AgentX Round 1 page lists the submission deliverables without mentioning Rezolve integration. Because these sources conflict, the team should confirm the current ruling in the official competition portal before submitting.
+This project uses no Rezolve Labs capability. The supplied competition brief says one is required. The team reports that an organizer later said the requirement was dropped. Since that report conflicts with the supplied brief, confirm the current rule through the competition portal before submitting.
 
-This repository does not call Rezolve Labs and does not claim an integration. The benchmark uses only the supplied local catalogue and evaluator search tool. Do not list a Rezolve capability as used unless the project is actually integrated with documented access.
+The benchmark uses the starter kit's local catalogue and search tool. The StyleFit demo reads products from the shop's local API. No Rezolve endpoint, credential, or integration is present.
 
 ## Other components
 
-- Supplied AgentX local catalogue search and evaluator (benchmark).
-- StyleFit's existing local product API and inventory (browser demo).
-- Python standard library for the benchmark agent; no external model/API call.
+- The AgentX starter kit's catalogue and evaluator for the benchmark.
+- StyleFit's product API for the browser demo.
+- Python's standard library for the benchmark agent.

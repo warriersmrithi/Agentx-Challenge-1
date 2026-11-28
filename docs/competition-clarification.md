@@ -1,7 +1,7 @@
-# Competition clarification: Rezolve Labs
+# Rezolve Labs rule
 
-**Recorded 26 November 2026.** The team reports a later WhatsApp clarification that Rezolve Labs use has been omitted from the competition and is not required. This supersedes the older supplied brief for the team's current understanding of the rules.
+The supplied competition brief says each team must use at least one Rezolve Labs capability. The team reports that an organizer said in a WhatsApp message on 26 November 2026 that Rezolve use was no longer required.
 
-The [current Techfest AgentX page](https://techfest.org/competitions/agentx) lists the Round 1 submission items as an abstract, a 3-minute demo, code repository, and public development-set outputs; its summary does not list a Rezolve integration or capability list. The original supplied brief in `competition-brief.txt` still contains the earlier mandatory-use wording, so both records are retained to show why this status changed.
+The current [Techfest AgentX page](https://techfest.org/competitions/agentx) lists the Round 1 abstract, demo video, code repository, and public-set results. It does not mention a Rezolve integration in that deliverables list. The page does not confirm the WhatsApp clarification, though, and the supplied brief still says Rezolve is required.
 
-This project does not integrate or claim to use a Rezolve Labs API. The demo uses the starter kit's local catalogue search. If a newer portal notice or brief is issued, update this note and the submission materials to match it.
+This project uses no Rezolve service. Before submission, confirm the current rule in the competition portal's Doubt section and update this note if the organizers have posted a newer answer.

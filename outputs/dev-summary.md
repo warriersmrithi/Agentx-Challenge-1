@@ -1,27 +1,27 @@
-# Public dev-set benchmark
+# Public dev-set results
 
-Run date: 2026-11-27
-Dataset: supplied public `dev.jsonl`, 300 requests  
-Evaluator: supplied starter-kit `evaluate.py`  
+Run date: 27 November 2026  
+Dataset: supplied `dev.jsonl`, 300 requests  
+Evaluator: starter-kit `evaluate.py`  
 Agent: `src/agent.py`
 
-| Metric | Agent | Baseline |
+| Measure | Agent | Baseline |
 | --- | ---: | ---: |
-| Final accuracy | 0.790 | 0.527 |
+| Final accuracy | 79.0% | 52.7% |
 | Score | 31.6 | 20.0 |
 | Wrong commits | 0 | 0 |
-| Searches/request | 1.00 | 1.53 |
-| Average earliness | 0.00 words/request | 0.00 words/request |
+| Searches per request | 1.00 | 1.53 |
+| Average earliness | 0.00 words | 0.00 words |
 
-## Accuracy by request tag
+## Accuracy by request type
 
-| Tag | Requests | Accuracy | Score |
+| Type | Requests | Accuracy | Score |
 | --- | ---: | ---: | ---: |
-| Plain | 177 | 0.819 | 32.8 |
-| Correction | 55 | 0.727 | 29.2 |
-| Late constraint | 50 | 0.800 | 32.0 |
-| Code mixed | 25 | 0.680 | 27.4 |
+| Plain | 177 | 81.9% | 32.8 |
+| Correction | 55 | 72.7% | 29.2 |
+| Late constraint | 50 | 80.0% | 32.0 |
+| Code-mixed | 25 | 68.0% | 27.4 |
 
-Filter matches at the last word: category 0.70, colour 0.99, size 0.81, brand 1.00, maximum price 0.98. Evaluator latency was 0.45 ms/word mean and 1.30 ms/word p95 on the local execution runtime; latency varies by machine.
+At the last word, filter accuracy was 70% for category, 99% for colour, 81% for size, 100% for brand, and 98% for maximum price. The evaluator measured 0.45 ms per word on average and 1.30 ms at p95 on this machine. Timing will vary on other computers.
 
-The per-request evaluator output is in `dev-results.jsonl`. These results are from the public development set only and do not predict hidden-set performance. In particular, average earliness is zero, so the current result does not demonstrate the challenge's central early-commit advantage. Rezolve Labs was not used. The team reports a later clarification that use is not required, while the supplied older brief says it is mandatory; confirm the current portal ruling before submission. See `../docs/competition-clarification.md`.
+The full per-request log is `dev-results.jsonl`. These measurements cover the public dev set only; hidden-set performance is unknown. Average earliness was zero, so this run shows better final matching than the baseline but no early recommendation advantage. The agent did not use Rezolve Labs. The supplied brief says a Rezolve capability is required, while the team reports a later clarification saying it is not. Check the current rule in the competition portal.

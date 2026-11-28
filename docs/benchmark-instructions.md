@@ -1,30 +1,42 @@
-# Reproducible benchmark instructions
+# Run the benchmark and tests
 
 ## Requirements
 
-- Python 3.9 or later (Windows or Ubuntu)
-- The supplied evaluator and starter-kit files under `starter_kit/ps1-anticipatory-commerce`
+- Python 3.9 or later
+- The starter kit files in `starter_kit/ps1-anticipatory-commerce`
 
-## Run the benchmark
+The benchmark and unit tests use only Python's standard library. They make no network requests.
 
-From the repository root:
+## Run on Windows
+
+Open PowerShell in the repository root and run:
 
 ```powershell
 py -3 starter_kit/ps1-anticipatory-commerce/evaluate.py --agent src/agent.py --log outputs/dev-results.jsonl
-```
-
-The evaluator uses `dev.jsonl` by default, compares the agent to the baseline, prints aggregate and tag-level results, and saves one JSON object per request. The benchmark is local and makes no network requests. The dev set is for development only and is not the hidden evaluation set.
-
-## Run tests
-
-```powershell
 py -3 -m unittest discover -s tests -v
 ```
 
-On Ubuntu, replace `py -3` with `python3`. No third-party Python packages are required for the benchmark or tests.
+## Run on Ubuntu
 
-## Recorded reference run (27 November 2026)
+Open a terminal in the repository root and run:
 
-The checked-in output was generated with the supplied evaluator on all 300 examples. Results: 79.0% accuracy (baseline 52.7%), score 31.6 (baseline 20.0), zero wrong commits, 1.00 searches/request, and 0.00 average early words. Tag accuracy: plain 81.9%, correction 72.7%, late constraint 80.0%, code-mixed 68.0%. The reported latency depends on the machine and is not treated as a portable result. These public-dev figures do not predict hidden-set performance.
+```sh
+python3 starter_kit/ps1-anticipatory-commerce/evaluate.py --agent src/agent.py --log outputs/dev-results.jsonl
+python3 -m unittest discover -s tests -v
+```
 
-The Codex execution used a local Python 3.13 runtime. A regular Python 3.9+ installation works with the commands above. No package installation is required.
+The evaluator runs the supplied 300-request public dev set and compares the agent with the starter baseline. It prints overall and request-type results, then saves one JSON record per request to `outputs/dev-results.jsonl`. Running it again replaces that log. Add `--no-baseline` to skip the baseline comparison. The public set is for development; it is not the hidden evaluation set.
+
+## Latest recorded run
+
+The checked-in results were measured on 27 November 2026 with the supplied evaluator and current `src/agent.py`.
+
+| Measure | Agent | Baseline |
+| --- | ---: | ---: |
+| Accuracy | 79.0% | 52.7% |
+| Score | 31.6 | 20.0 |
+| Wrong commits | 0 | 0 |
+| Searches per request | 1.00 | 1.53 |
+| Average earliness | 0.00 words | 0.00 words |
+
+Accuracy by request type: plain 81.9%, corrections 72.7%, late constraints 80.0%, and code-mixed 68.0%. Run time varies by computer, so the recorded latency is not a general performance guarantee. These results do not predict hidden-set performance.

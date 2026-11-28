@@ -81,7 +81,7 @@
   function renderWords() {
     var root = $('as-words');
     root.textContent = '';
-    if (!state.sent.length) { root.appendChild(el('span', 'as-empty', 'Nothing yet. Start typing.')); return; }
+    if (!state.sent.length) { root.appendChild(el('span', 'as-empty', 'Your words will appear here as you type.')); return; }
     state.sent.forEach(function (w, i) {
       var c = el('span', 'as-w');
       if (state.commitAt === i + 1) c.classList.add('commit');
@@ -102,7 +102,7 @@
     var root = $('as-product');
     root.className = '';
     root.textContent = '';
-    if (!p) { root.className = 'as-empty'; root.textContent = emptyText || 'No product yet. Start typing a request.'; return; }
+    if (!p) { root.className = 'as-empty'; root.textContent = emptyText || 'Type a request to see matching StyleFit products.'; return; }
     root.appendChild(el('span', 'as-tag ' + tagClass, tag));
     var row = el('div', 'as-prod');
     if (p.image) {
@@ -168,13 +168,13 @@
       if (d.final) {
         var tag = d.committed_early ? (d.commit_stood ? 'Committed early and confirmed' : 'Early guess revised') : 'Final answer';
         renderProduct(d.final, tag, d.committed_early ? (d.commit_stood ? 'early' : 'revised') : 'final');
-      } else renderProduct(null, '', '', 'No in-stock StyleFit product matches all recognized filters. Try relaxing one filter.');
+      } else renderProduct(null, '', '', 'No in-stock product matches those filters. Try changing one of them.');
       state.invalidated = false;
       $('as-result').classList.remove('invalidated');
       if (!d.commit_stood) { state.commitAt = null; }
       renderWords(); renderSaving(total);
       $('st-search').textContent = String(d.searches);
-      if (!state.commitAt) $('as-saveline').textContent = 'The assistant waited for the full request: no early commit was safe.';
+      if (!state.commitAt) $('as-saveline').textContent = 'The assistant waited until you finished because no single product was a clear match earlier.';
     });
   }
 
@@ -261,7 +261,7 @@
     setupVoice();
     fetch('/api/assistant/health', { credentials: 'same-origin' }).then(function (r) {
       if (!r.ok) throw new Error();
-    }).catch(function () { showStatus('The shopping assistant is offline. Start it with: python assistant/agent_server.py'); });
+    }).catch(function () { showStatus('The assistant is offline. Start the StyleFit app and its Python bridge, then refresh this page.'); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 }());

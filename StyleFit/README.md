@@ -2,14 +2,14 @@
 
 ## AgentX Challenge 1 demo
 
-The browser assistant searches the same live, in-stock products as the StyleFit Shop. It shows each product's existing image and links to its Shop detail page. Its UI-specific parser and ranker are in `assistant/store_agent.py`; `assistant/agent_server.py` loads products from the Node app's public product API for each new session. The competition benchmark remains separate in `../src/agent.py` and uses the starter kit's catalogue. The team reports a later clarification that Rezolve Labs use is not required; see `../docs/competition-clarification.md` because the supplied older brief contains conflicting wording.
+The browser assistant searches the same in-stock products as the StyleFit Shop. It shows the store photo and a link to each product page. `assistant/store_agent.py` reads the request as it comes in, and `assistant/agent_server.py` loads the product list from the Node app when a session starts. The benchmark is separate: it runs `../src/agent.py` against the Challenge 1 catalogue. The supplied brief says Rezolve Labs is required, while the team reports a later clarification saying it is not. See `../docs/competition-clarification.md` and check the competition portal for the current rule.
 
-Run the demo from this folder in two terminals. In terminal 1, use the command for the system:
+Run the demo from this folder in two terminals. In terminal 1, start the Python bridge:
 
 ```sh
-# Windows terminal 1
+# Windows
 python assistant/agent_server.py
-# Ubuntu terminal 1
+# Ubuntu
 python3 assistant/agent_server.py
 ```
 
@@ -19,7 +19,7 @@ npm install
 npm start
 ```
 
-Open <http://localhost:3000/assistant.html>. Type a request, then press Enter to see the final full-request check. Stop the Python and Node processes with Ctrl+C. Node.js 22.13+ and Python 3.9+ are required.
+In terminal 2, run `npm install` once, then `npm start`. Open <http://localhost:3000/assistant.html>, enter a request, and press Enter to see the final result. Stop both processes with Ctrl+C. You need Node.js 22.13+ and Python 3.9+.
 
 Fashion storefront with AR try-on, customer accounts (email/password and Google), a merchant console
 for products, inventory, orders and payments, and a provider-ready checkout.
@@ -30,7 +30,7 @@ that owns accounts, sessions, the product catalogue, orders and payments. The pa
 
 ```
 StyleFit/
-├── public/                 Website (HTML, CSS, JS) served by the server — same pages as before
+├── public/                 Website pages served by the Node app
 │   ├── script.js           Shared front-end code (API client, cart, Google sign-in, page logic)
 │   ├── merchant.js         Merchant login + dashboard
 │   ├── ar-tryon.js         AR studio (unchanged logic; now waits for the live catalogue)
@@ -112,7 +112,7 @@ nonce and `email_verified`, before creating a session. The browser never decides
    *Testing*, only the listed test users can sign in.
 3. **Google Auth Platform → Clients → Create client** (formerly *Credentials → Create credentials →
    OAuth client ID*): Application type **Web application**.
-4. **Authorized JavaScript origins** — add every origin the site is opened from, exactly
+4. **Authorized JavaScript origins:** add every origin the site is opened from, exactly
    (scheme + host + port, no path, no trailing slash):
    - `http://localhost:3000` and `http://localhost` for local development
    - `https://your-production-domain.com`

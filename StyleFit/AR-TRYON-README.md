@@ -26,7 +26,7 @@ Product images still come from images.unsplash.com, as before.
 1. Open `dashboard.html`, click **Try In AR** on any item (or use **Try This Item In AR Studio** on a product page).
    The AR page opens with that product selected and shows its cut-out.
 2. Click **Start Camera** and allow camera access. The live, mirrored feed appears in the viewer.
-3. Stand about 1.5–2 m (5–6 ft) back so your shoulders and hips are visible.
+3. Stand about 1.5-2 m (5-6 ft) back so your shoulders and hips are visible.
    The pill at the top changes from *Detecting body...* to *Body detected*, and the garment snaps to your shoulders and hips.
    Move left/right, closer/further, and tilt your shoulders: the garment follows.
 4. Pick another item in **Switch Wardrobe Piece**. It replaces the overlay without restarting the camera.

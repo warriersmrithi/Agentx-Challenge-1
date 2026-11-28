@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shopping Assistant — StyleFit</title>
+  <title>Shopping Assistant: StyleFit</title>
   <meta name="description" content="An AI shopping assistant that finds the right product before you finish typing.">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="assistant.css">
@@ -46,8 +46,8 @@
     <div class="container as-head">
       <span class="badge badge-olive">AgentX · Anticipatory Commerce</span>
       <span class="as-connection" id="as-backend-status">Live StyleFit inventory</span>
-      <h1>Finds it before you finish typing</h1>
-      <p>Type a request (or speak it). The assistant reads words as they arrive, searches the same in-stock products shown in the Shop, and checks the final match against your full request. Corrections such as “size S, actually size M” are handled.</p>
+      <h1>Product search that keeps up as you type</h1>
+      <p>Type or say what you're looking for. As each word arrives, the assistant updates its filters and searches the in-stock products from the Shop. It checks the full request before showing the final match, so a correction such as 'size S, actually size M' updates the search.</p>
     </div>
 
     <section class="container as-grid">
@@ -58,11 +58,11 @@
         <label class="as-label" for="as-input">Your request</label>
         <div class="as-inputrow">
           <input id="as-input" type="text" autocomplete="off" spellcheck="false"
-                 placeholder="e.g. olive silk dress size M under two hundred" />
+                 placeholder="Try: olive silk dress, size M, under two hundred" />
           <button id="as-mic" class="btn btn-outline btn-sm" type="button" title="Speak your request" hidden>🎤 Speak</button>
           <button id="as-reset" class="btn btn-outline btn-sm" type="button">Reset</button>
         </div>
-        <p class="as-hint">Press <kbd>Enter</kbd> when you are done. The assistant starts working while you type.</p>
+        <p class="as-hint">Press <kbd>Enter</kbd> when you're done. The assistant updates the search as you type.</p>
 
         <div class="as-controls">
           <select id="as-lang" class="as-select" aria-label="Speech language" hidden>
@@ -77,7 +77,7 @@
         </div>
 
         <h2 class="as-h2">Words, as they arrive</h2>
-        <div id="as-words" class="as-words" aria-live="off"><span class="as-empty">Nothing yet. Start typing.</span></div>
+        <div id="as-words" class="as-words" aria-live="off"><span class="as-empty">Your words will appear here as you type.</span></div>
         <div id="as-savebar" class="as-savebar" hidden><div id="as-savefill"></div></div>
         <p id="as-saveline" class="as-saveline"></p>
       </div>
@@ -97,9 +97,9 @@
 
         <div class="as-card as-result" id="as-result">
           <h2 class="as-h2">Result</h2>
-          <div id="as-product" class="as-empty">Start typing or choose an example to see matching StyleFit items.</div>
+          <div id="as-product" class="as-empty">Type a request or choose an example to see matching StyleFit products.</div>
         </div>
-        <p class="as-note">Recommendations come from StyleFit's live product list, use each item's store image, and link directly to its existing Shop page. Out-of-stock products are not recommended.</p>
+        <p class="as-note">Results come from the same in-stock products shown in the Shop. Each card uses the store's photo and links to its product page.</p>
       </aside>
     </section>
   </main>

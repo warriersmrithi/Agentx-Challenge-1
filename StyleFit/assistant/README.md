@@ -1,19 +1,22 @@
-# StyleFit assistant
+# StyleFit shopping assistant
 
-The browser UI recommends products from the same live, in-stock list as the StyleFit Shop. `store_agent.py` parses the word stream and filters/ranks StyleFit products. It preserves each store product's ID and image so the result can open the matching Shop detail page.
+The browser assistant searches the same in-stock products as the StyleFit Shop. Its cards use each product's store ID and photo, and open the matching Shop page. `store_agent.py` reads the request a word at a time and filters the shop's products.
 
-`agent_server.py` reads `http://127.0.0.1:3000/api/products` when a session starts and exposes the local assistant API on `127.0.0.1:8001`. Start the Node site before trying an example:
+Start the Node app before the Python bridge. Open two terminals in the `StyleFit` folder.
+
+In terminal 1, start the bridge:
 
 ```powershell
-# Terminal 1, from the StyleFit folder
 python assistant/agent_server.py
 ```
 
+On Ubuntu, use `python3` in place of `python`. In terminal 2, start the shop:
+
 ```powershell
-# Terminal 2, from the StyleFit folder
+npm install
 npm start
 ```
 
-Then open <http://localhost:3000/assistant.html>. Product cards show the actual store image and a link to the matching product page. The separate public benchmark agent remains at `../../src/agent.py` and continues to use the competition catalogue.
+You only need to run `npm install` once. Then open <http://localhost:3000/assistant.html>. Stop each process with Ctrl+C.
 
-The older prototype modules retained in this folder are not used by the current UI bridge.
+The bridge reads products from `http://127.0.0.1:3000/api/products` and serves the local assistant API at `http://127.0.0.1:8001`. The competition benchmark is separate. It uses `../../src/agent.py` and the Challenge 1 catalogue.
