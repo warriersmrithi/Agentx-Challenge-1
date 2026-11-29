@@ -16,6 +16,7 @@ function toPublicProduct(row) {
     name: row.name,
     subtitle: row.subtitle,
     category: row.category,
+    brand: row.brand || '',
     price: row.price_cents / 100,
     originalPrice: row.original_price_cents == null ? null : row.original_price_cents / 100,
     // Shoppers see 0 for a product marked out of stock, so the shop, cart and checkout all treat it as sold out.

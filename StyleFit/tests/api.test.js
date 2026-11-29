@@ -13,6 +13,22 @@ const { startTestServer, addMerchant, Client, SHIPPING, PRODUCT } = require('./h
 const CLIENT_ID = 'test-client.apps.googleusercontent.com';
 const MERCHANT = { email: 'owner@stylefit.test', password: 'Merchant-Pass-2026' };
 
+test('public catalogue contains the in-stock Hinglish target product', async () => {
+  const srv = await startTestServer();
+  try {
+    const response = await new Client(srv.base).get('/api/products');
+    assert.equal(response.status, 200);
+    const item = response.data.products.find((product) => product.id === 'mehrin-wrap-dress-pink-xs');
+    assert.ok(item, 'Mehrin pink dress is seeded into the shop catalogue');
+    assert.equal(item.brand, 'Mehrin');
+    assert.equal(item.category, 'Dresses');
+    assert.deepEqual(item.colors, ['pink']);
+    assert.deepEqual(item.sizes, ['XS']);
+    assert.equal(item.price, 3399);
+    assert.ok(item.stock > 0);
+  } finally { await srv.close(); }
+});
+
 // Stand-in for google-auth-library's verifyIdToken: accepts tokens of the form
 // "valid:<base64url JSON payload>" and rejects anything else, like a bad signature would be.
 async function fakeGoogleVerifier(token) {
@@ -626,7 +642,7 @@ test('products can be marked Out of stock, carry colours, and have stock adjuste
     await m.patch(`/api/merchant/products/${PRODUCT.id}`, { status: 'active' });
     assert.equal((await new Client(srv.base).get(`/api/products/${PRODUCT.id}`)).data.product.stock, 5);
     const sum = (await m.get('/api/merchant/summary')).data;
-    assert.equal(sum.products.total, 16);
+    assert.equal(sum.products.total, 17);
     assert.equal(typeof sum.totalOrders, 'number');
   } finally { await srv.close(); }
 });
@@ -711,6 +727,14 @@ test('a database created by the previous version is upgraded in place', async ()
     const row = db.prepare("SELECT * FROM products WHERE id = 'kept-dress'").get();
     assert.equal(row.stock, 4);
     assert.equal(row.colors, '[]');
+    assert.equal(row.brand, '');
+    const match = db.prepare("SELECT * FROM products WHERE id = 'mehrin-wrap-dress-pink-xs'").get();
+    assert.ok(match, 'existing shops are upgraded with the target item');
+    assert.equal(match.brand, 'Mehrin');
+    assert.equal(match.price_cents, 339900);
+    assert.equal(match.stock, 6);
+    assert.deepEqual(JSON.parse(match.sizes), ['XS']);
+    assert.deepEqual(JSON.parse(match.colors), ['pink']);
     db.prepare("UPDATE products SET status = 'out_of_stock' WHERE id = 'kept-dress'").run();
     assert.equal(db.prepare('SELECT low_stock_threshold FROM merchants WHERE id = 1').get().low_stock_threshold, 5);
     db.close();
@@ -726,11 +750,19 @@ test('first start in development creates a merchant login with a random password
     const child = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', path.join(__dirname, '..', 'server', 'index.js')],
       { env: { PATH: process.env.PATH, PORT: '0', ...env }, cwd: os.tmpdir() });
     let out = '';
-    const timer = setTimeout(() => { child.kill(); reject(new Error('server did not start: ' + out)); }, 15000);
+    const stopChild = () => new Promise((resolve) => {
+      if (child.exitCode !== null || child.signalCode !== null) return resolve();
+      child.once('exit', resolve);
+      child.kill();
+    });
+    const timer = setTimeout(async () => { await stopChild(); reject(new Error('server did not start: ' + out)); }, 15000);
     let done = false;
     const onData = (d) => {
       out += d;
-      if (!done && /Merchant console|cannot start/.test(out)) { done = true; setTimeout(() => { child.kill(); clearTimeout(timer); resolve(out); }, 300); }
+      if (!done && /Merchant console|cannot start/.test(out)) {
+        done = true;
+        setTimeout(async () => { await stopChild(); clearTimeout(timer); resolve(out); }, 300);
+      }
     };
     child.stdout.on('data', onData);
     child.stderr.on('data', onData);

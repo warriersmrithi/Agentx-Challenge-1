@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS products (
   description TEXT NOT NULL DEFAULT '',
   fabric TEXT NOT NULL DEFAULT '',
   category TEXT NOT NULL,
+  brand TEXT NOT NULL DEFAULT '',
   sizes TEXT NOT NULL DEFAULT '["XS","S","M","L","XL"]',
   price_cents INTEGER NOT NULL CHECK (price_cents >= 0),
   original_price_cents INTEGER CHECK (original_price_cents IS NULL OR original_price_cents >= 0),
@@ -194,6 +195,7 @@ function migrate(db) {
   if (!merchantCols.includes('low_stock_threshold')) db.exec('ALTER TABLE merchants ADD COLUMN low_stock_threshold INTEGER NOT NULL DEFAULT 5');
   if (!merchantCols.includes('default_product_status')) db.exec("ALTER TABLE merchants ADD COLUMN default_product_status TEXT NOT NULL DEFAULT 'active'");
   if (!cols('products').includes('colors')) db.exec("ALTER TABLE products ADD COLUMN colors TEXT NOT NULL DEFAULT '[]'");
+  if (!cols('products').includes('brand')) db.exec("ALTER TABLE products ADD COLUMN brand TEXT NOT NULL DEFAULT ''");
   // v2 allowed only active/draft. SQLite cannot alter a CHECK constraint, so rebuild the table once.
   const { sql } = db.prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'products'").get();
   if (!sql.includes("'out_of_stock'")) {
@@ -226,17 +228,39 @@ function transaction(db, fn) {
 
 function seed(db) {
   const { n } = db.prepare('SELECT COUNT(*) AS n FROM merchants').get();
-  if (n > 0) return;
+  let merchantId;
+  if (n === 0) {
+    transaction(db, () => {
+      merchantId = Number(db.prepare('INSERT INTO merchants (store_name) VALUES (?)').run('StyleFit Atelier').lastInsertRowid);
+      const insert = db.prepare(`INSERT INTO products
+        (id, merchant_id, name, subtitle, description, fabric, category, brand, sizes, colors, price_cents, original_price_cents, stock, status, image, gallery, recommended_size, ar_silhouette)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?, ?, ?)`);
+      for (const p of seedProducts) {
+        insert.run(p.id, merchantId, p.name, p.subtitle, p.description, p.fabric, p.category, p.brand || '',
+          JSON.stringify(p.sizes || ['XS', 'S', 'M', 'L', 'XL']), JSON.stringify(p.colors || []),
+          Math.round(p.price * 100), p.originalPrice == null ? null : Math.round(p.originalPrice * 100),
+          p.stock, p.image, JSON.stringify(p.gallery || []), p.recommendedSize || null, p.arSilhouette || null);
+      }
+    });
+  }
+
+  // Add the challenge's concrete Hinglish match to existing installations too.
+  // The stable id makes this a one-time, safe insert; it won't overwrite shop data.
+  const match = seedProducts.find((p) => p.id === 'mehrin-wrap-dress-pink-xs');
+  if (!match || db.prepare('SELECT 1 FROM products WHERE id = ?').get(match.id)) return;
+  if (merchantId == null) {
+    const merchant = db.prepare('SELECT id FROM merchants ORDER BY id LIMIT 1').get();
+    if (!merchant) return;
+    merchantId = merchant.id;
+  }
   transaction(db, () => {
-    const { lastInsertRowid: merchantId } = db.prepare('INSERT INTO merchants (store_name) VALUES (?)').run('StyleFit Atelier');
-    const insert = db.prepare(`INSERT INTO products
-      (id, merchant_id, name, subtitle, description, fabric, category, price_cents, original_price_cents, stock, status, image, gallery, recommended_size, ar_silhouette)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?, ?, ?)`);
-    for (const p of seedProducts) {
-      insert.run(p.id, merchantId, p.name, p.subtitle, p.description, p.fabric, p.category,
-        Math.round(p.price * 100), p.originalPrice == null ? null : Math.round(p.originalPrice * 100),
-        p.stock, p.image, JSON.stringify(p.gallery || []), p.recommendedSize || null, p.arSilhouette || null);
-    }
+    db.prepare(`INSERT INTO products
+      (id, merchant_id, name, subtitle, description, fabric, category, brand, sizes, colors, price_cents, original_price_cents, stock, status, image, gallery, recommended_size, ar_silhouette)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?, ?, ?)`)
+      .run(match.id, merchantId, match.name, match.subtitle, match.description, match.fabric, match.category, match.brand || '',
+        JSON.stringify(match.sizes || ['XS', 'S', 'M', 'L', 'XL']), JSON.stringify(match.colors || []),
+        Math.round(match.price * 100), match.originalPrice == null ? null : Math.round(match.originalPrice * 100),
+        match.stock, match.image, JSON.stringify(match.gallery || []), match.recommendedSize || null, match.arSilhouette || null);
   });
 }
 

@@ -1,7 +1,27 @@
 'use strict';
-/** The original 15-product StyleFit catalogue (previously hard-coded in public/script.js).
- * Inserted into the database once, on first start, and owned by the first merchant account. */
+/** StyleFit demo catalogue. Seeded on first start; the AgentX match is also added
+ * idempotently to databases that already exist. */
 module.exports = [
+  {
+    "id": "mehrin-wrap-dress-pink-xs",
+    "name": "Mehrin Wrap Dress, Pink",
+    "subtitle": "Lined wrap dress with a concealed side zip",
+    "brand": "Mehrin",
+    "category": "Dresses",
+    "sizes": ["XS"],
+    "colors": ["pink"],
+    "price": 3399,
+    "originalPrice": null,
+    "stock": 6,
+    "image": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=1000&auto=format&fit=crop",
+    "gallery": [
+      "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=600&auto=format&fit=crop"
+    ],
+    "description": "Pink Mehrin wrap dress in size XS. Lined with a concealed side zip.",
+    "fabric": "Lightweight lined fabric. Follow the garment care label.",
+    "recommendedSize": "XS",
+    "arSilhouette": "drape-fluid"
+  },
   {
     "id": "olive-silk-midi",
     "name": "Olive Belted Silk Midi Dress",

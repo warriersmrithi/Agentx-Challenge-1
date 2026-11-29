@@ -83,7 +83,8 @@ def handle(path, body):
                 (str(product.get("category", "")).casefold() == str(value).casefold() if key == "category" else
                  str(product.get("colour", "")).casefold() == str(value).casefold() if key == "colour" else
                  str(product.get("size", "")).casefold() == str(value).casefold() if key == "size" else
-                 float(product.get("price", 0)) <= float(value))
+                 str(product.get("brand", "")).casefold() == str(value).casefold() if key == "brand" else
+                 float(product.get("price", 0)) <= float(value) if key == "max_price" else False)
                 for key, value in filters.items()
             ) if committed else None
         return {

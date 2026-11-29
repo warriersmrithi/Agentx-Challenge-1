@@ -76,6 +76,9 @@ def _extract_filters(text: str, products: list[dict]) -> dict:
         brand = str(product.get("brand") or "").strip()
         if brand:
             brands[brand.casefold()] = brand
+    # Brands are explicit in the catalogue feed; Mehrin also appears in the
+    # bundled Shop demo and is kept as a known name for older saved databases.
+    brands.setdefault("mehrin", "Mehrin")
     brand_mentions = []
     for normalized_brand, brand in brands.items():
         brand_mentions.extend((m.start(), brand) for m in _matches(normalized, normalized_brand))
@@ -149,8 +152,11 @@ class StoreTools:
                 continue
             if filters.get("size") and filters["size"].upper() not in {s.upper() for s in product.get("sizes", [])}:
                 continue
-            if filters.get("brand") and str(product.get("brand") or "").casefold() != str(filters["brand"]).casefold():
-                continue
+            if filters.get("brand"):
+                brand = str(product.get("brand") or "").casefold()
+                name = str(product.get("name") or "")
+                if brand != str(filters["brand"]).casefold() and not _matches(name.casefold(), str(filters["brand"]).casefold()):
+                    continue
             if filters.get("max_price") is not None and float(product["price"]) > float(filters["max_price"]):
                 continue
             searchable = " ".join((product.get("name", ""), product.get("subtitle", ""),
@@ -162,7 +168,7 @@ class StoreTools:
                 "id": product["id"],
                 "title": product["name"],
                 "name": product["name"],
-                "brand": product.get("brand") or "",
+                "brand": product.get("brand") or filters.get("brand", ""),
                 "category": product["category"],
                 "colour": (filters.get("colour") or (product["colours"][0] if len(product["colours"]) == 1 else "")),
                 # Do not imply that a shopper selected a size when they did not.
