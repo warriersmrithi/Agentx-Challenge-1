@@ -1,0 +1,26 @@
+# ---- Organisers' starter kit: their files, not ours. Keep a local copy here; do not publish it.
+# (If you decide to publish it, delete the next two lines.)
+starter_kit/*
+!starter_kit/README.md
+
+# ---- Local databases, logins and secrets (StyleFit creates these on first run)
+StyleFit/data/
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite*
+
+# ---- Dependencies and generated files
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+/stress*.jsonl
+
+# ---- Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
