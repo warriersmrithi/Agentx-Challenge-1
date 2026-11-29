@@ -12,7 +12,7 @@
     { label: 'In stock top', text: 'show me a top size L, sorry size M under one hundred twenty please' },
     { label: 'Outerwear', text: 'I want an outerwear coat size L below three hundred please' }
   ];
-  var SLOTS = [['category', 'Category'], ['colour', 'Colour'], ['size', 'Size'], ['max_price', 'Budget']];
+  var SLOTS = [['category', 'Category'], ['colour', 'Colour'], ['brand', 'Brand'], ['size', 'Size'], ['max_price', 'Budget']];
   var SWATCH = { black: '#1f1f1f', navy: '#1f2a44', grey: '#8a8a8a', blue: '#3b6db3', white: '#f5f5f5', olive: '#6b6e3a',
     red: '#b5342f', maroon: '#6d1f2c', green: '#3f7a4a', beige: '#d9c7a3', brown: '#6b4a2f', yellow: '#e3b92f',
     pink: '#e7aeb8', tan: '#c9a27a', gold: '#c9a227', silver: '#c0c0c0' };
@@ -141,6 +141,7 @@
       var matches = products.filter(function (p) {
         if (!(Number(p.stock) > 0)) return false;
         if (filters.category && String(p.category || '').toLowerCase() !== String(filters.category).toLowerCase()) return false;
+        if (filters.brand && String(p.brand || '').toLowerCase() !== String(filters.brand).toLowerCase()) return false;
         if (filters.size && !(p.sizes || []).some(function (s) { return String(s).toLowerCase() === String(filters.size).toLowerCase(); })) return false;
         if (filters.max_price != null && Number(p.price) > Number(filters.max_price)) return false;
         if (filters.colour) {

@@ -19,6 +19,9 @@ COLOUR_WORDS = (
     "cream", "tan", "navy", "blue", "grey", "gray", "red", "pink", "gold", "sand",
 )
 COLOUR_CANONICAL = {"gray": "grey"}
+HINDI_COLOURS = {"gulabi": "pink", "kaala": "black", "kala": "black", "laal": "red",
+                 "neela": "blue", "neeli": "blue", "hara": "green", "hari": "green",
+                 "peela": "yellow", "peeli": "yellow", "safed": "white"}
 SIZE_WORDS = {
     "extra small": "XS", "x small": "XS", "xs": "XS", "small": "S", "s": "S",
     "medium": "M", "med": "M", "m": "M", "large": "L", "l": "L",
@@ -63,8 +66,21 @@ def _extract_filters(text: str, products: list[dict]) -> dict:
     for colour in known_colours:
         for term in (colour, "gray" if colour == "grey" else colour):
             colour_mentions.extend((m.start(), colour) for m in _matches(normalized, term))
+    for word, colour in HINDI_COLOURS.items():
+        colour_mentions.extend((m.start(), colour) for m in _matches(normalized, word))
     if colour_mentions:
         filters["colour"] = max(colour_mentions)[1]
+
+    brands = {}
+    for product in products:
+        brand = str(product.get("brand") or "").strip()
+        if brand:
+            brands[brand.casefold()] = brand
+    brand_mentions = []
+    for normalized_brand, brand in brands.items():
+        brand_mentions.extend((m.start(), brand) for m in _matches(normalized, normalized_brand))
+    if brand_mentions:
+        filters["brand"] = max(brand_mentions)[1]
 
     sizes = {size.upper() for product in products for size in product.get("sizes", [])}
     size_terms = dict(SIZE_WORDS)
@@ -90,6 +106,10 @@ def _extract_filters(text: str, products: list[dict]) -> dict:
         re.I,
     )
     budgets = []
+    # Common Hinglish spoken amount; accept it as soon as the amount is complete,
+    # even if the shopper has not typed the optional "tak" yet.
+    hindi_budget = re.compile(r"\b(?:saadhe|sadhe)\s+teen\s+hazaar(?:\s+tak)?\b", re.I)
+    budgets.extend((match.start(), 3500) for match in hindi_budget.finditer(normalized))
     for match in budget_pattern.finditer(normalized):
         value = _budget_value(match.group(1))
         if value is not None:
@@ -128,6 +148,8 @@ class StoreTools:
             if filters.get("colour") and filters["colour"].casefold() not in product["colours"]:
                 continue
             if filters.get("size") and filters["size"].upper() not in {s.upper() for s in product.get("sizes", [])}:
+                continue
+            if filters.get("brand") and str(product.get("brand") or "").casefold() != str(filters["brand"]).casefold():
                 continue
             if filters.get("max_price") is not None and float(product["price"]) > float(filters["max_price"]):
                 continue
