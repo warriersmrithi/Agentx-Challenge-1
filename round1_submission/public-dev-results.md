@@ -1,5 +1,15 @@
 # Public dev-set results
 
+## Latest run reported by the team
+
+The team reports that its latest run covered 300 public requests and measured 75.3% accuracy against 52.7% for the baseline, a score of 29.4 against 20.0, average earliness of 1.16 words, and one search per request.
+
+The current per-request log has not been saved here. The detailed figures below are from the earlier 27 November 2026 run and must not be presented as the log for the latest run. Re-run the supplied evaluator to produce a matching log and verify these reported aggregate figures.
+
+## Earlier recorded run (27 November 2026)
+
+> Historical benchmark: these results were recorded before the current early-commit and strict-filter changes.
+
 Run date: 27 November 2026  
 Dataset: supplied `dev.jsonl`, 300 requests  
 Evaluator: starter-kit `evaluate.py`  

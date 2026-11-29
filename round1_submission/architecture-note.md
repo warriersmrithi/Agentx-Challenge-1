@@ -4,11 +4,11 @@
 
 The evaluator calls `Agent.observe` once for each word. The agent stores the words received so far and updates its category, colour, size, brand, and maximum-price filters. The latest matching phrase wins, so a correction such as "black, no, white" replaces the earlier colour. The parser also knows common clothing aliases, number words, colour variants, and a small Hindi-English vocabulary.
 
-After it recognizes at least two filters, the agent makes one counted search through the starter kit's local catalogue and keeps the results. It searches broadly so a filter that arrives late will not remove the right item too soon. At the end of the request, it applies the latest filters and returns a catalogue product ID. It commits during the stream only when there is an explicit completion cue and the current filters leave exactly one product.
+After it recognizes at least two filters, the agent searches the starter kit's local catalogue and keeps a broad candidate pool so corrections and late constraints can still be checked. A rule-based confidence estimate reflects both the number of recognized constraints and how many products still match. When confidence is at least 0.90 and three or more filters leave exactly one candidate, it can commit during the stream. Final selection applies every recognized filter; it does not silently drop constraints to force a result. `AGENT_MAX_SEARCHES` sets the per-request search cap and defaults to one.
 
 ## Results and limits
 
-On all 300 public dev requests, using the supplied evaluator on 27 November 2026, the agent scored 31.6 with 79.0% final accuracy. The baseline scored 20.0 with 52.7% accuracy. The agent made no wrong commits and averaged one search per request. Mean earliness was 0.00 words, so it has not yet shown an early recommendation advantage. These results do not predict hidden-set performance. Full results are in `../outputs/dev-summary.md`.
+The team reports a later public-set run with 75.3% accuracy against the baseline's 52.7%, a score of 29.4 against 20.0, 1.16 words of average earliness, and one search per request. Its matching per-request log has not been saved in this repository. The detailed 27 November 2026 log is historical and predates the current commit policy; it measured 79.0% accuracy and 0.00 words of earliness. Re-run the public evaluator before presenting a verified current report. Hidden-set performance is unknown. See `../outputs/dev-summary.md`.
 
 The parser uses fixed rules and exact catalogue filters; it is not a general language model. The public catalogue and test set are small. We have not measured hidden-set performance, production hosting, or service costs.
 

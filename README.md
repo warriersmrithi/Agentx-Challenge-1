@@ -1,12 +1,16 @@
 # AgentX Challenge 1: anticipatory commerce
 
-This repository contains the Challenge 1 benchmark agent and a browser demo built into the StyleFit shop. The benchmark agent reads a request one word at a time, updates its filters and searches the supplied product catalogue. It keeps a broad candidate list so it can apply corrections and late constraints before choosing the final item.
+This project contains the Challenge 1 benchmark agent and a browser demo built into the StyleFit shop. The benchmark agent reads each request word by word, updates its filters, and searches the supplied catalogue. It can commit early when a confidence threshold and a unique exact match agree. Its final choice never drops a filter the shopper stated. The StyleFit page shows a live product preview, including when the request has no size.
 
 Repository: <https://github.com/abhiramkmarar/AgentX-Challenge1>
 
 ## Public dev-set results
 
-I ran the supplied evaluator on all 300 public requests on 27 November 2026.
+The team reports that its latest run on 300 public requests reached 75.3% accuracy against 52.7% for the baseline, scored 29.4 against 20.0, averaged 1.16 words of earliness, and made one search per request. The matching per-request log has not been saved in this repository yet.
+
+The detailed log currently in `outputs/dev-results.jsonl` is from an earlier 27 November 2026 run. It measured 79.0% accuracy and 0.00 words of earliness before the current early-commit and strict-filter changes. Do not treat that older log as evidence for the latest figures. Re-run the evaluator and save a matching log before submission.
+
+### Earlier recorded run (27 November 2026)
 
 | Measure | Agent | Baseline |
 | --- | ---: | ---: |
@@ -16,7 +20,7 @@ I ran the supplied evaluator on all 300 public requests on 27 November 2026.
 | Searches per request | 1.00 | 1.53 |
 | Average earliness | 0.00 words | 0.00 words |
 
-Accuracy by request type was 81.9% for plain requests, 72.7% for corrections, 80.0% for late constraints, and 68.0% for code-mixed requests. These are public-set measurements, not a prediction of the hidden-set result. The agent usually waits until the request ends, so this run does not show an early recommendation advantage.
+Accuracy by request type in the earlier run was 81.9% for plain requests, 72.7% for corrections, 80.0% for late constraints, and 68.0% for code-mixed requests. These figures do not predict hidden-set results or establish performance for the updated code.
 
 The per-request output is in [outputs/dev-results.jsonl](outputs/dev-results.jsonl), with a summary in [outputs/dev-summary.md](outputs/dev-summary.md).
 
@@ -34,7 +38,7 @@ On Ubuntu, replace `py -3` with `python3`. The benchmark and tests need no third
 
 ## Run the StyleFit browser demo
 
-The assistant searches the same in-stock products used by the StyleFit Shop. It shows the product's existing photo and links to its Shop page. This demo uses StyleFit's own product list. The benchmark uses the separate catalogue supplied for Challenge 1.
+The assistant searches the same in-stock products used by the StyleFit Shop. It shows a product preview and links to its Shop page. When the bridge does not return a preview, the page checks the Shop's read-only product list. The benchmark uses the separate catalogue supplied for Challenge 1.
 
 You need Node.js 22.13+ and Python 3.9+. Open two terminals in the `StyleFit` folder. Start the Python bridge in the first terminal:
 
@@ -49,7 +53,7 @@ npm install
 npm start
 ```
 
-Open <http://localhost:3000/assistant.html>, enter a request, then press Enter. Stop both processes with Ctrl+C.
+Open <http://localhost:3000/assistant.html> and type `olive dress` (include a space after `dress`). The matching product should appear with available sizes even though you did not request a size. Keep typing to refine the results; press Enter when you're done. Stop both processes with Ctrl+C.
 
 ## Project files
 

@@ -7,6 +7,8 @@
 
 The benchmark and unit tests use only Python's standard library. They make no network requests.
 
+The agent's search cap is configurable with `AGENT_MAX_SEARCHES` (default `1`). For example, in PowerShell, set `$env:AGENT_MAX_SEARCHES = '3'` before running the evaluator. Higher limits may increase the evaluator's wasted-search penalty; compare measured results before choosing a value.
+
 ## Run on Windows
 
 Open PowerShell in the repository root and run:
@@ -27,9 +29,11 @@ python3 -m unittest discover -s tests -v
 
 The evaluator runs the supplied 300-request public dev set and compares the agent with the starter baseline. It prints overall and request-type results, then saves one JSON record per request to `outputs/dev-results.jsonl`. Running it again replaces that log. Add `--no-baseline` to skip the baseline comparison. The public set is for development; it is not the hidden evaluation set.
 
-## Latest recorded run
+## Latest run status
 
-The checked-in results were measured on 27 November 2026 with the supplied evaluator and current `src/agent.py`.
+The team reports a latest run with 75.3% accuracy against the baseline's 52.7%, a score of 29.4 against 20.0, 1.16 words of average earliness, and one search per request. The matching per-request log is not in this repository yet. Re-run the commands above to verify and save it before reporting these figures.
+
+The checked-in log and table below were measured on 27 November 2026, before the current early-commit and strict-filter changes. They are historical and do not measure the current `src/agent.py`.
 
 | Measure | Agent | Baseline |
 | --- | ---: | ---: |

@@ -91,6 +91,8 @@ def handle(path, body):
             "filters": filters,
             "confidence": out.get("confidence", 0.0),
             "commit": public(tools.seen.get(out["commit"])) if out.get("commit") else None,
+            # A live preview is informational and may change as more words arrive.
+            "preview": public(agent.last_hits[0]) if filters and agent.last_hits else None,
             "still_valid": valid,
             "searches": tools.searches,
         }

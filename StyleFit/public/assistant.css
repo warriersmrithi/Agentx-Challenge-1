@@ -60,6 +60,7 @@ kbd { background: var(--bg-deep-beige); border-radius: 5px; padding: 0 .35rem; f
 .as-price { font-weight: 800; font-size: 1.25rem; margin-top: .35rem; }
 .as-tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: .2rem .6rem; border-radius: var(--radius-full); margin-bottom: .6rem; }
 .as-tag.early { background: var(--status-success); color: #fff; }
+.as-tag.preview { background: var(--status-warning); color: #fff; }
 .as-tag.final { background: var(--accent-olive); color: #fff; }
 .as-tag.revised { background: var(--status-warning); color: #fff; }
 .as-tag.invalid { background: #777; color: #fff; }

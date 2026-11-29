@@ -135,7 +135,6 @@ class StoreTools:
                                    product.get("description", ""), product.get("category", ""))).lower()
             score = len(words & set(re.findall(r"[a-z0-9]+", searchable)))
             sizes = product.get("sizes", [])
-            selected_size = filters.get("size") or product.get("recommendedSize") or (sizes[0] if sizes else "")
             hit = {
                 "product_id": product["id"],
                 "id": product["id"],
@@ -144,7 +143,8 @@ class StoreTools:
                 "brand": product.get("brand") or "",
                 "category": product["category"],
                 "colour": (filters.get("colour") or (product["colours"][0] if len(product["colours"]) == 1 else "")),
-                "size": selected_size,
+                # Do not imply that a shopper selected a size when they did not.
+                "size": filters.get("size", ""),
                 "sizes": sizes,
                 "price": product["price"],
                 "stock": product["stock"],

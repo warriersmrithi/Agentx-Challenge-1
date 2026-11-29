@@ -2,7 +2,7 @@
 
 ## AgentX Challenge 1 demo
 
-The browser assistant searches the same in-stock products as the StyleFit Shop. It shows the store photo and a link to each product page. `assistant/store_agent.py` reads the request as it comes in, and `assistant/agent_server.py` loads the product list from the Node app when a session starts. The benchmark is separate: it runs `../src/agent.py` against the Challenge 1 catalogue. The supplied brief says Rezolve Labs is required, while the team reports a later clarification saying it is not. See `../docs/competition-clarification.md` and check the competition portal for the current rule.
+The browser assistant searches the same in-stock products as the StyleFit Shop. It shows a provisional live match as filters arrive, updates it as the request changes, and lists available sizes when none was requested. Each card uses the store photo and links to its product page. `assistant/store_agent.py` reads the request as it comes in, and `assistant/agent_server.py` loads the product list from the Node app when a session starts. The benchmark is separate: it runs `../src/agent.py` against the Challenge 1 catalogue. The supplied brief says Rezolve Labs is required, while the team reports a later clarification saying it is not. See `../docs/competition-clarification.md` and check the competition portal for the current rule.
 
 Run the demo from this folder in two terminals. In terminal 1, start the Python bridge:
 
@@ -19,7 +19,7 @@ npm install
 npm start
 ```
 
-In terminal 2, run `npm install` once, then `npm start`. Open <http://localhost:3000/assistant.html>, enter a request, and press Enter to see the final result. Stop both processes with Ctrl+C. You need Node.js 22.13+ and Python 3.9+.
+In terminal 2, run `npm install` once, then `npm start`. Open <http://localhost:3000/assistant.html> and type `olive dress`. Once the filters are recognized, the page shows a live match and its available sizes even though you did not request a size. Keep typing to refine it; press Enter to finish. Restart the Python bridge after changing its files. Stop both processes with Ctrl+C. You need Node.js 22.13+ and Python 3.9+.
 
 Fashion storefront with AR try-on, customer accounts (email/password and Google), a merchant console
 for products, inventory, orders and payments, and a provider-ready checkout.

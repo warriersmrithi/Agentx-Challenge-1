@@ -21,6 +21,7 @@
   var input = $('as-input');
   var state = { sid: null, mode: 'safe', sent: [], finished: false, commitAt: null, commit: null, invalidated: false, prevFilters: {}, playing: false };
   var chain = Promise.resolve();
+  var catalogueRequest = null;
 
   /* ---------------------------------------------------------------- API */
   function csrf() {
@@ -113,7 +114,8 @@
     } else row.appendChild(swatch(p.colour));
     var info = el('div');
     info.appendChild(el('h3', '', p.title || p.name));
-    info.appendChild(el('p', '', [p.category, p.colour || null, p.size ? 'size ' + p.size : null,
+    var sizeInfo = p.size ? 'size ' + p.size : (p.sizes && p.sizes.length ? 'available sizes ' + p.sizes.join(', ') : null);
+    info.appendChild(el('p', '', [p.category, p.colour || null, sizeInfo,
       p.stock > 0 ? 'in stock' : null].filter(Boolean).join(' · ')));
     info.appendChild(el('div', 'as-price', money(p.price)));
     if (p.id) {
@@ -123,6 +125,52 @@
     }
     row.appendChild(info);
     root.appendChild(row);
+  }
+  function cataloguePreview(filters, words) {
+    if (!catalogueRequest) {
+      catalogueRequest = fetch('/api/products', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Shop product list is unavailable.');
+          return res.json();
+        }).then(function (data) {
+          if (!data || !Array.isArray(data.products)) throw new Error('Shop product list is unreadable.');
+          return data.products;
+        }).catch(function (err) { catalogueRequest = null; throw err; });
+    }
+    return catalogueRequest.then(function (products) {
+      var matches = products.filter(function (p) {
+        if (!(Number(p.stock) > 0)) return false;
+        if (filters.category && String(p.category || '').toLowerCase() !== String(filters.category).toLowerCase()) return false;
+        if (filters.size && !(p.sizes || []).some(function (s) { return String(s).toLowerCase() === String(filters.size).toLowerCase(); })) return false;
+        if (filters.max_price != null && Number(p.price) > Number(filters.max_price)) return false;
+        if (filters.colour) {
+          var colour = String(filters.colour).toLowerCase();
+          var colours = (p.colors || []).map(function (c) { return String(c).toLowerCase(); });
+          var copy = [p.name, p.subtitle, p.description, p.fabric].filter(Boolean).join(' ').toLowerCase();
+          var namedColour = Object.keys(SWATCH).some(function (c) { return c === colour && new RegExp('(^|[^a-z])' + c + '([^a-z]|$)', 'i').test(copy); });
+          if (colours.indexOf(colour) < 0 && !namedColour) return false;
+        }
+        return true;
+      });
+      var terms = String(words || '').toLowerCase().match(/[a-z0-9]+/g) || [];
+      matches.sort(function (a, b) {
+        function score(p) {
+          var copy = [p.name, p.subtitle, p.description, p.category].filter(Boolean).join(' ').toLowerCase();
+          return terms.reduce(function (n, word) { return n + (copy.indexOf(word) >= 0 ? 1 : 0); }, 0);
+        }
+        return score(b) - score(a) || Number(a.price) - Number(b.price) || String(a.name).localeCompare(String(b.name));
+      });
+      var p = matches[0];
+      if (!p) return null;
+      var named = (p.colors || []).map(function (c) { return String(c).toLowerCase(); });
+      var colour = filters.colour || named[0] || '';
+      if (!colour) {
+        var copy = [p.name, p.subtitle, p.description, p.fabric].filter(Boolean).join(' ').toLowerCase();
+        colour = Object.keys(SWATCH).find(function (c) { return new RegExp('(^|[^a-z])' + c + '([^a-z]|$)', 'i').test(copy); }) || '';
+      }
+      return { id: p.id, title: p.name, category: p.category, colour: colour,
+        size: filters.size || '', sizes: p.sizes || [], price: p.price, stock: p.stock, image: p.image };
+    });
   }
   function renderSaving(total) {
     var bar = $('as-savebar'), line = $('as-saveline');
@@ -157,6 +205,19 @@
       if (state.commit) {
         renderProduct(state.commit, state.invalidated ? 'Earlier result no longer matches' : 'Committed early (so far)', state.invalidated ? 'invalid' : 'early');
         $('as-result').classList.toggle('invalidated', state.invalidated);
+      } else if (d.preview) {
+        renderProduct(d.preview, 'Live match · may change', 'preview');
+        $('as-result').classList.remove('invalidated');
+      } else if (Object.keys(d.filters || {}).length) {
+        return cataloguePreview(d.filters, state.sent.join(' ')).then(function (preview) {
+          if (preview) renderProduct(preview, 'Live match · may change', 'preview');
+          else renderProduct(null, '', '', 'No in-stock product matches the filters so far. Keep typing or adjust a filter.');
+          $('as-result').classList.remove('invalidated');
+          renderSaving(state.sent.length);
+        }).catch(function () {
+          renderProduct(null, '', '', 'Live preview could not reach the StyleFit product list. Check that the shop is running.');
+          renderSaving(state.sent.length);
+        });
       }
       renderSaving(state.sent.length);
     });

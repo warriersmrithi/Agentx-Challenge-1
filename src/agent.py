@@ -7,6 +7,7 @@ repository's competition-clarification note for the conflict with the older brie
 from __future__ import annotations
 
 import re
+import os
 import sys
 from pathlib import Path
 
@@ -53,6 +54,14 @@ HINDI_COLOURS = {"kaala": "black", "kala": "black", "safed": "white",
 COLOUR_SYNONYMS = {"gray": "grey", "grey": "grey", "navy blue": "navy",
                    "olive green": "olive", "charcoal": "grey"}
 HINDI_BUDGETS = {"saadhe teen hazaar": 3500, "sadhe teen hazaar": 3500}
+
+
+def _search_limit():
+    """Maximum counted searches per request; defaults to the benchmark-safe one."""
+    try:
+        return max(1, int(os.environ.get("AGENT_MAX_SEARCHES", "1")))
+    except ValueError:
+        return 1
 
 
 def _clean(text):
@@ -111,6 +120,7 @@ class Agent:
     def __init__(self, tools):
         self.tools = tools
         catalogue = load_catalogue()
+        self.catalogue_size = len(catalogue)
         self.values = {
             field: sorted({p[field].lower() for p in catalogue if p[field]}, key=len, reverse=True)
             for field in ("category", "colour", "brand")
@@ -123,6 +133,9 @@ class Agent:
         self.words = []
         self.last_filters = {}
         self.last_hits = []
+        self.search_hits = []
+        self.ranked_ids = []
+        self.search_count = 0
         self.searched_states = set()
         self.committed = None
 
@@ -210,47 +223,70 @@ class Agent:
         self.last_filters = filters
         state = tuple(sorted((k, str(v).lower()) for k, v in filters.items()))
 
-        # Search once during the stream. Keep a broad candidate pool so corrections and
-        # late constraints can still be checked against the final request.
-        if len(filters) >= 2 and not self.searched_states:
+        # Search on meaningful filter changes, up to the configured cap. The first search
+        # keeps a complete candidate pool so corrections and late constraints remain safe.
+        limit = _search_limit()
+        if len(filters) >= 2 and state not in self.searched_states and self.search_count < limit:
             self.searched_states.add(state)
-            self.last_hits = self.tools.search(" ".join(self.words), {}, k=1074)
+            if not self.search_hits:
+                self.search_hits = self.tools.search(" ".join(self.words), {}, k=self.catalogue_size)
+                self.ranked_ids = [p["product_id"] for p in self.search_hits]
+            else:
+                ranked = self.tools.search(" ".join(self.words), filters, k=self.catalogue_size)
+                self.ranked_ids = [p["product_id"] for p in ranked]
+            self.search_count += 1
+            self.last_hits = self.search_hits
 
-        # Committing during a stream is intentionally restricted to explicit completion cues.
-        # A later correction/constraint must not create a visible wrong commit.
+        matches = self._matching(filters)
+        confidence = self._confidence(filters, len(matches))
         ending = self.words[-1].lower().strip(".,!?;:") if self.words else ""
-        if ending in {"please", "thanks", "chahiye", "milega?", "done"} and self.last_hits:
-            candidate = self._strict_unique(filters)
-            if candidate:
-                self.committed = candidate
-                return {"commit": candidate, "filters": filters, "confidence": 0.99}
-        return {"filters": filters, "confidence": min(0.95, 0.35 + 0.1 * len(filters))}
+        correction_open = ending in {"no", "wait", "actually", "instead", "sorry", "rather"}
+        candidate = self._strict_unique(filters)
+        if candidate and confidence >= 0.90 and not correction_open:
+            self.committed = candidate
+            return {"commit": candidate, "filters": filters, "confidence": confidence}
+        return {"filters": filters, "confidence": confidence}
+
+    def _matching(self, filters):
+        hits = [p for p in self.search_hits if all(
+            (p["price"] <= value if key == "max_price" else
+             str(p[key]).lower() == str(value).lower())
+            for key, value in filters.items())]
+        rank = {product_id: i for i, product_id in enumerate(self.ranked_ids)}
+        return sorted(hits, key=lambda p: rank.get(p["product_id"], len(rank)))
+
+    @staticmethod
+    def _confidence(filters, candidate_count):
+        """Rule-based estimate: known constraints plus how many products still fit."""
+        if not filters:
+            return 0.0
+        value = min(0.82, 0.50 + 0.08 * len(filters))
+        if candidate_count == 1:
+            value += 0.16
+        elif candidate_count > 1:
+            value -= min(0.30, 0.06 * (candidate_count - 1))
+        return round(max(0.0, min(0.99, value)), 2)
 
     def _strict_unique(self, filters):
         if len(filters) < 3 or "category" not in filters:
             return None
-        hits = [p for p in self.last_hits if all(
-            (p["price"] <= value if key == "max_price" else
-             str(p[key]).lower() == str(value).lower())
-            for key, value in filters.items())]
+        hits = self._matching(filters)
         return hits[0]["product_id"] if len(hits) == 1 else None
 
     def _select(self, filters, unique_only=False):
-        hits = self.last_hits
-        keys = list(filters)
-        for drop in (None, "max_price", "size", "brand", "colour", "category"):
-            active = {k: v for k, v in filters.items() if k != drop}
-            matched = [p for p in hits if all(
-                (p["price"] <= v if k == "max_price" else str(p[k]).lower() == str(v).lower())
-                for k, v in active.items())]
-            if matched:
-                if unique_only and len(matched) != 1:
-                    return None
-                return matched[0]["product_id"]
-        return None
+        # Never discard a filter the shopper explicitly gave.
+        hits = self._matching(filters)
+        if not hits or (unique_only and len(hits) != 1):
+            return None
+        return hits[0]["product_id"]
 
     def finish(self):
         filters = self._extract()
-        if not self.last_hits:
-            self.last_hits = self.tools.search(" ".join(self.words), {}, k=1074)
-        return self._select(filters) or self.committed
+        if not filters:
+            return None
+        if not self.search_hits:
+            self.search_hits = self.tools.search(" ".join(self.words), {}, k=self.catalogue_size)
+            self.search_count += 1
+            self.ranked_ids = [p["product_id"] for p in self.search_hits]
+        self.last_hits = self.search_hits
+        return self._select(filters)

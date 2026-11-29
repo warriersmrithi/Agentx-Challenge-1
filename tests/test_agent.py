@@ -1,5 +1,7 @@
 import sys
+import os
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +25,13 @@ class CountingTools:
 
 
 class AgentParsingTests(unittest.TestCase):
+    def setUp(self):
+        self.search_limit = patch.dict(os.environ, {"AGENT_MAX_SEARCHES": "1"})
+        self.search_limit.start()
+
+    def tearDown(self):
+        self.search_limit.stop()
+
     def agent_for(self, sentence):
         agent = Agent(CountingTools())
         agent.start("unit")
@@ -66,6 +75,25 @@ class AgentParsingTests(unittest.TestCase):
             agent.observe(word)
         result = agent.finish()
         self.assertTrue(result.startswith("P"))
+
+    def test_finish_does_not_drop_an_impossible_budget(self):
+        agent = self.agent_for("black Pacevo cap under 1")
+        self.assertIsNone(agent.finish())
+
+    def test_confidence_accounts_for_candidate_ambiguity(self):
+        filters = {"category": "caps", "colour": "black", "brand": "Pacevo"}
+        self.assertGreater(Agent._confidence(filters, 1), Agent._confidence(filters, 4))
+        self.assertEqual(Agent._confidence(filters, 1), 0.9)
+
+    def test_search_limit_is_configurable_and_defaults_to_one(self):
+        from agent import _search_limit
+        with patch.dict(os.environ):
+            os.environ.pop("AGENT_MAX_SEARCHES", None)
+            self.assertEqual(_search_limit(), 1)
+        with patch.dict(os.environ, {"AGENT_MAX_SEARCHES": "3"}):
+            self.assertEqual(_search_limit(), 3)
+        with patch.dict(os.environ, {"AGENT_MAX_SEARCHES": "invalid"}):
+            self.assertEqual(_search_limit(), 1)
 
 
 if __name__ == "__main__":
