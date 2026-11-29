@@ -19,7 +19,7 @@ COLOUR_WORDS = (
     "cream", "tan", "navy", "blue", "grey", "gray", "red", "pink", "gold", "sand",
 )
 COLOUR_CANONICAL = {"gray": "grey"}
-HINDI_COLOURS = {"gulabi": "pink", "kaala": "black", "kala": "black", "laal": "red",
+HINDI_COLOURS = {"gulabi": "pink", "lal": "red", "kaala": "black", "kala": "black", "laal": "red",
                  "neela": "blue", "neeli": "blue", "hara": "green", "hari": "green",
                  "peela": "yellow", "peeli": "yellow", "safed": "white"}
 SIZE_WORDS = {

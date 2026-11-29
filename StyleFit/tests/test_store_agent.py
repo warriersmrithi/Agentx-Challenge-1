@@ -1,5 +1,8 @@
 import unittest
+import sys
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from assistant.store_agent import StoreTools, _extract_filters
 
 
@@ -17,23 +20,26 @@ PRODUCT = {
 
 class HinglishRequestTests(unittest.TestCase):
     def test_full_request_filters_to_matching_mehrin_dress(self):
-        products = [PRODUCT]
+        tools = StoreTools([PRODUCT])
         filters = _extract_filters(
-            "Gulabi Mehrin dress, XS, saadhe teen hazaar tak", products
+            "Gulabi Mehrin dress, XS, saadhe teen hazaar tak", tools.products
         )
         self.assertEqual(filters["category"], "Dresses")
         self.assertEqual(filters["colour"], "pink")
         self.assertEqual(filters["brand"], "Mehrin")
         self.assertEqual(filters["size"], "XS")
         self.assertEqual(filters["max_price"], 3500)
-        self.assertEqual(StoreTools(products).search(filters=filters)[0]["id"], "P0515")
+        self.assertEqual(tools.search(filters=filters)[0]["id"], "P0515")
 
     def test_spoken_amount_is_recognized_before_optional_tak(self):
-        filters = _extract_filters(
-            "Gulabi Mehrin dress XS saadhe teen hazaar", [PRODUCT]
-        )
+        products = StoreTools([PRODUCT]).products
+        filters = _extract_filters("Gulabi Mehrin dress XS saadhe teen hazaar", products)
         self.assertEqual(filters["colour"], "pink")
         self.assertEqual(filters["max_price"], 3500)
+
+    def test_lal_gulabi_resolves_to_last_colour_mentioned(self):
+        filters = _extract_filters("lal gulabi", StoreTools([PRODUCT]).products)
+        self.assertEqual(filters["colour"], "pink")
 
 
 if __name__ == "__main__":
