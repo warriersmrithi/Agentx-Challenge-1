@@ -147,5 +147,5 @@ No Rezolve Labs capability is used. See [`docs/capabilities-used.md`](docs/capab
 
 ## Team
 
-- `<Name 1>`: `<role>`
-- `<Name 2>`: `<role>`
+- `Smrithi D Warrier `: `<role>`
+- `Abhiram K `: `<role>`
