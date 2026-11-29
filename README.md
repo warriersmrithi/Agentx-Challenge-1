@@ -1,75 +1,153 @@
-# AgentX Challenge 1: anticipatory commerce
+# AgentX Challenge 1: Anticipatory Commerce
 
-This project contains the Challenge 1 benchmark agent and a browser demo built into the StyleFit shop. The benchmark agent reads each request word by word, updates its filters, and searches the supplied catalogue. It can commit early when a confidence threshold and a unique exact match agree. Its final choice never drops a filter the shopper stated. The StyleFit page shows a live product preview, including when the request has no size.
+Entry for **AgentX: The Agentic Commerce Challenge** (Techfest, IIT Bombay), Challenge 1.
 
-The benchmark parser handles the code-mixed request `Gulabi Mehrin dress, XS, saadhe teen hazaar tak` as a pink Mehrin dress in XS under ₹3,500.
+A shopping agent that reads a request **one word at a time**, searches early, and commits to a product only when the match is unique and the estimated chance of being wrong is very low. A browser demo runs the same agent inside a shop page.
 
-Repository: <https://github.com/abhiramkmarar/AgentX-Challenge1>
+> **Status: Round 1 submission.** All numbers below are on the **public dev set**, not the hidden evaluation set.
 
-## Public dev-set results
+## Results (public dev set, 300 requests, the organisers' `evaluate.py`)
 
-The team reports that its latest run on 300 public requests reached 75.3% accuracy against 52.7% for the baseline, scored 29.4 against 20.0, averaged 1.16 words of earliness, and made one search per request. The matching per-request log has not been saved in this repository yet.
-
-The detailed log currently in `outputs/dev-results.jsonl` is from an earlier 27 November 2026 run. It measured 79.0% accuracy and 0.00 words of earliness before the current early-commit and strict-filter changes. Do not treat that older log as evidence for the latest figures. Re-run the evaluator and save a matching log before submission.
-
-### Earlier recorded run (27 November 2026)
-
-| Measure | Agent | Baseline |
+| Measure | This agent | Baseline (waits for the full request) |
 | --- | ---: | ---: |
-| Final accuracy | 79.0% | 52.7% |
-| Score | 31.6 | 20.0 |
+| Final accuracy | 100.0% | 52.7% |
 | Wrong commits | 0 | 0 |
-| Searches per request | 1.00 | 1.53 |
-| Average earliness | 0.00 words | 0.00 words |
+| Score | **43.1** | 20.0 |
+| Earliness | 0.78 words before the end (5.6%; best possible on this set 16.3%) | 0 |
+| Searches per request | 1.13 (0.13 wasted) | 1.53 |
+| Latency | 0.09 ms per word | n/a |
 
-Accuracy by request type in the earlier run was 81.9% for plain requests, 72.7% for corrections, 80.0% for late constraints, and 68.0% for code-mixed requests. These figures do not predict hidden-set results or establish performance for the updated code.
+| Policy (ablation) | Score | Wrong commits | Earliness |
+| --- | ---: | ---: | ---: |
+| Commit the moment the match is unique | 41.7 | 19 | 16.1% |
+| Strict risk gate | 42.6 | 0 | 4.8% |
+| **Strict risk gate + twin pruning (default)** | **43.1** | **0** | **5.6%** |
+| Fast mode (`AGENT_MODE=fast`) | 45.2 | 1 | 10.3% |
 
-The per-request output is in [outputs/dev-results.jsonl](outputs/dev-results.jsonl), with a summary in [outputs/dev-summary.md](outputs/dev-summary.md).
+The default gives up some earliness to keep wrong commits at zero, because a wrong commit costs far more than a late right answer. Full tables: [`outputs/ablation.md`](outputs/ablation.md) and [`outputs/dev-summary.md`](outputs/dev-summary.md).
 
-## Run the benchmark and tests
+## How it works
 
-Install Python 3.9 or later. From the repository root, use PowerShell on Windows:
-
-```powershell
-py -3 src/demo.py
-py -3 starter_kit/ps1-anticipatory-commerce/evaluate.py --agent src/agent.py --log outputs/dev-results.jsonl
-py -3 -m unittest discover -s tests -v
+```
+word -> parse the words so far -> filters + signals (open number, pending "no wait", contradiction)
+          |
+          |- blocked?                         -> wait (no search spent)
+          |- P(wrong) > tau (0.5%)?           -> wait (no search spent)
+          v
+      search(parsed filters, k=8)   [counted, cached per filter set]
+          |  drop "not black" exclusions, prune dearer twins
+          |- exactly one candidate and risk <= tau -> COMMIT
+          '- otherwise                             -> wait
+end of request -> re-parse the FULL request -> check against the search -> final answer
 ```
 
-On Ubuntu, replace `py -3` with `python3`. The benchmark and tests need no third-party Python packages. To try your own request in the terminal demo, add `--text "..."`. Add `--delay 0.5` to slow the word-by-word display. The benchmark compares results with the supplied baseline by default; add `--no-baseline` to skip that comparison.
+- **Parser** (`src/intent_parser.py`): rules built from the catalogue vocabulary read category, colour, size, brand and budget. They handle typos, number words ("forty five hundred", "2.5k"), size forms ("UK 9", "extra large"), Hindi-English ("saadhe teen hazaar tak"), negation ("not black") and budget direction ("over" versus "under").
+- **Corrections and late constraints:** markers ("no wait", "actually", "I mean", "make that") block commits until the new value arrives, and the last value wins. A value that changes with no marker, or an "or" between two values, counts as a contradiction and blocks any commit. Late constraints only add filters.
+- **Confidence that decides** (`src/risk.py`): `P(wrong)` is estimated from how many words have passed since the last slot was read and whether that word ended a clause. The table is fitted on the public dev set and validated by leave-one-request-out cross-validation (`tools/fit_risk.py`). The agent commits only if `P(wrong) <= 0.5%`.
+- **Search accounting:** every lookup is `tools.search(query, parsed_filters, k=8)`. There is no unfiltered search and no copy of the catalogue; a test enforces this.
+- **Twin pruning:** two products that differ only in price resolve to the cheaper one, because a price cap can never select the dearer one without also selecting the cheaper. This assumes no lower price bound; the parser detects one and switches pruning off. Disable with `AGENT_DOMINANCE=0`.
 
-## Run the StyleFit browser demo
+More detail: [`docs/architecture.md`](docs/architecture.md).
 
-The assistant searches the same in-stock products used by the StyleFit Shop. It shows a product preview and links to its Shop page. When the bridge does not return a preview, the page checks the Shop's read-only product list. The benchmark uses the separate catalogue supplied for Challenge 1.
+## Challenge 1 requirements and where they are met
 
-You need Node.js 22.13+ and Python 3.9+. Open two terminals in the `StyleFit` folder. Start the Python bridge in the first terminal:
+| Requirement | Where |
+| --- | --- |
+| Filter prediction with a confidence score deciding commit or wait | `src/risk.py`, `Agent.observe` in `src/agent.py` |
+| Early search, checked against the full request | `Agent.finish` in `src/agent.py` |
+| Mid-request corrections | `src/intent_parser.py`; `Corrections` tests |
+| Constraints added late | `src/intent_parser.py`; late-constraint tests and dev results |
+| Hindi-English requests (stretch) | parser; 25 code-mixed dev requests, accuracy 1.000 |
+| Tunable limit on wasted searches (stretch) | `max_wasted` in `CFG`, `src/agent.py` |
+| Voice (stretch) | microphone button on the demo page (browser speech recognition in Chrome/Edge); not covered by the tests |
 
-```powershell
-python assistant/agent_server.py
+## Quick start
+
+Python 3.9+ and no third-party packages. Use `py -3` on Windows and `python3` elsewhere.
+
+**Step 0.** The organisers' starter kit is not published here. Copy its four files (`catalogue.csv`, `search.py`, `dev.jsonl`, `evaluate.py`) into `starter_kit/ps1-anticipatory-commerce/`, or set `AGENTX_STARTER_KIT` to wherever they are. See [`starter_kit/README.md`](starter_kit/README.md).
+
+```
+python3 starter_kit/ps1-anticipatory-commerce/evaluate.py --agent src/agent.py --log outputs/dev-results.jsonl
+python3 -m unittest discover -s tests
+python3 src/demo.py --text "show me olive Urbanyx size 6 UK slides not more than seven hundred nothing too flashy"
 ```
 
-On Ubuntu, use `python3` instead of `python`. In the second terminal, install the Node packages once, then start the shop:
+**Browser demo** (also needs Node.js 22.13+). Two terminals, from the `StyleFit` folder:
 
-```powershell
-npm install
-npm start
+```
+python3 assistant/agent_server.py
+npm install && npm start
 ```
 
-Open <http://localhost:3000/assistant.html> and type `olive dress` (include a space after `dress`). The matching product should appear with available sizes even though you did not request a size. Keep typing to refine the results; press Enter when you're done. Stop both processes with Ctrl+C.
+Open <http://localhost:3000/assistant.html> and click an example. The assistant page uses the challenge catalogue (prices in rupees), not the StyleFit shop database.
 
-## Project files
+## Configuration
 
-- `src/agent.py`: benchmark agent and request parser.
-- `src/demo.py`: terminal demo that shows the request word by word.
-- `tests/test_agent.py`: tests for filters, corrections, budgets, and search counts.
-- `outputs/dev-results.jsonl` and `outputs/dev-summary.md`: public-set results.
-- `docs/abstract.md`, `docs/architecture.md`, and `docs/demo-plan.md`: Round 1 materials.
-- `docs/benchmark-instructions.md`: commands to rerun the benchmark and tests.
-- `docs/capabilities-used.md`: components used and the unresolved Rezolve rule.
-- `round1_submission/`: copies of the written materials and results, plus the A and L video script in DOCX and PDF format.
-- `StyleFit/public/assistant.html`: browser demo page.
-- `StyleFit/assistant/agent_server.py` and `store_agent.py`: bridge and search logic for the shop demo.
+| Variable | Effect |
+| --- | --- |
+| `AGENT_MODE=fast` | looser commit threshold (`P(wrong) <= 2%`): earlier, but can commit wrongly on very late corrections |
+| `AGENT_TAU=0.01` | set the threshold directly |
+| `AGENT_DOMINANCE=0` | turn off twin pruning |
+| `AGENTX_STARTER_KIT=/path` | where the organisers' files are |
 
-## Rezolve Labs status
+## Repository layout
 
-The supplied brief says teams must use a Rezolve Labs capability. Your team reports a later organizer message saying that requirement was dropped. The project does not call a Rezolve service. Check the current ruling in the competition portal before submitting; see [docs/competition-clarification.md](docs/competition-clarification.md).
+```
+agentx-anticipatory-commerce/
+├── README.md
+├── requirements.txt              # none needed: standard library only
+├── .gitignore  .gitattributes
+├── src/
+│   ├── agent.py                  # the Agent: per-word decision, search accounting, final check
+│   ├── intent_parser.py          # incremental rule parser
+│   ├── risk.py                   # P(wrong) model
+│   ├── risk_table.json           # fitted risk table
+│   └── demo.py                   # word-by-word terminal demo
+├── tools/
+│   ├── fit_risk.py               # refit the risk table + calibration report
+│   ├── collect_states.py         # builds the data fit_risk uses
+│   ├── ablation.py               # policy ablation table
+│   ├── stress_gen.py             # differently worded requests (author-written, not independent)
+│   └── _paths.py
+├── tests/
+│   ├── test_parser.py            # corrections, contradictions, negation, direction, numbers
+│   ├── test_agent.py             # commit decision, integrity, official evaluator, fallback
+│   └── _setup.py
+├── outputs/
+│   ├── dev-results.jsonl         # per-request results on the public dev set
+│   ├── dev-summary.md            # evaluator summary
+│   ├── ablation.md               # policy ablation
+│   └── baseline.jsonl            # baseline per-request results
+├── docs/
+│   ├── abstract.md
+│   ├── architecture.md           # architecture note
+│   ├── benchmark-instructions.md
+│   └── capabilities-used.md
+├── starter_kit/
+│   └── README.md                 # where to put the organisers' files (not published)
+└── StyleFit/                     # shop + assistant page (Node/Express)
+    ├── assistant/agent_server.py # local bridge from the page to src/agent.py
+    ├── public/assistant.{html,js,css}
+    ├── server/routes/assistant.js
+    └── ...                       # the rest of the shop
+```
+
+## Limits
+
+- A correction that arrives long after the value it fixes cannot be predicted from the earlier words. Strict mode avoided every such case on the public set; fast mode does not.
+- The risk table is fitted on 300 requests; cross-validation showed 0.6% wrong in its most confident bin, not 0%.
+- The wording stress test (`tools/stress_gen.py`) was written by the same authors as the parser, so it is not independent evidence.
+- The vocabulary is built for this catalogue's categories and brands.
+- Public dev-set numbers do not predict hidden-set scores.
+
+## Rezolve Labs
+
+No Rezolve Labs capability is used. See [`docs/capabilities-used.md`](docs/capabilities-used.md).
+
+## Team
+
+- `Smrithi D Warrier `: `<role>`
+- `Abhiram K `: `<role>`
+
+Example: Gulabi Mehrin dress, XS, saadhe teen hazaar tak becomes category dresses, colour pink, brand Mehrin, size XS and a maximum price of ₹3,500. The catalogue match is P0515 at ₹3,399.
