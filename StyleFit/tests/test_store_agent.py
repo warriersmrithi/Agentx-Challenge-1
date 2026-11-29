@@ -50,6 +50,12 @@ class HinglishRequestTests(unittest.TestCase):
         self.assertEqual(filters["max_price"], 3500)
         self.assertEqual(tools.search(transcript, filters)[0]["id"], "P0515")
 
+    def test_extra_small_maps_to_xs_without_shorter_small_overwriting_it(self):
+        tools = StoreTools([PRODUCT])
+        filters = _extract_filters("pink Mehrin dress extra small", tools.products)
+        self.assertEqual(filters["size"], "XS")
+        self.assertEqual(tools.search(filters=filters)[0]["id"], "P0515")
+
 
 if __name__ == "__main__":
     unittest.main()

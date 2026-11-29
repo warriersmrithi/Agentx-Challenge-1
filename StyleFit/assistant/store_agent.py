@@ -99,9 +99,18 @@ def _extract_filters(text: str, products: list[dict]) -> dict:
                 normalized[:match.start()],
             ):
                 continue
-            size_mentions.append((match.start(), value))
+            size_mentions.append((match.start(), match.end(), len(term), value))
+    # Prefer a complete size phrase over a shorter word nested inside it:
+    # otherwise "extra small" is first read as XS, then overwritten by "small" (S).
+    size_mentions = [
+        mention for mention in size_mentions
+        if not any(
+            other[0] <= mention[0] and other[1] >= mention[1] and other[2] > mention[2]
+            for other in size_mentions
+        )
+    ]
     if size_mentions:
-        filters["size"] = max(size_mentions)[1]
+        filters["size"] = max(size_mentions, key=lambda mention: (mention[0], mention[2]))[3]
 
     number_words = "|".join(sorted(NUMBER_WORDS, key=len, reverse=True))
     amount = rf"(?:\d+(?:,\d{{3}})*(?:\.\d+)?k?|(?:{number_words})(?:\s+(?:and\s+)?(?:{number_words})){{0,3}})"
