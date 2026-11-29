@@ -1,0 +1,7 @@
+# Abstract
+
+AgentX Anticipatory Commerce is a shopping agent for requests that arrive one word at a time. It updates category, colour, size, brand, and budget filters as each word arrives, searches a local product catalogue, and keeps a broad candidate set so corrections and late constraints can be checked. It can commit early when at least three recognized filters leave one candidate and its rule-based confidence estimate reaches 0.90. Final selection never drops a filter the shopper stated. The parser handles common corrections, product synonyms, spoken prices, and a small set of Hindi-English phrases.
+
+The previously recorded public-set run covered 300 requests and measured 79.0% final accuracy versus the starter baseline's 52.7%, with zero wrong commits and one search per request. That run predates the current early-commit and strict-filter changes, so it is historical and must not be treated as the current version's result. Re-run the public evaluator before reporting updated performance. Hidden-set results are unknown.
+
+The prototype uses Python's standard library and the starter kit's local catalogue search, so it has no per-request API cost. We have not measured hosting or production costs. The supplied brief says teams must use a Rezolve Labs capability. The team reports a later organizer clarification that this requirement was dropped. This prototype does not call Rezolve Labs; we will confirm the current rule through the competition portal.
