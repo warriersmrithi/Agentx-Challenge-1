@@ -1,13 +1,20 @@
-# Python environments and generated files
-.venv/
-venv/
-__pycache__/
-*.py[cod]
+# Keep organizers' starter-kit files local; publish a note showing where to add them.
+starter_kit/*
+!starter_kit/README.md
 
-# Local secrets and environment settings
+# Local secrets, shop database, generated data, and dependencies
 .env
 .env.*
 !.env.example
+StyleFit/data/
+*.db
+*.sqlite*
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+/stress*.jsonl
 
 # Editor and operating-system files
 .vscode/

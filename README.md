@@ -147,7 +147,7 @@ No Rezolve Labs capability is used. See [`docs/capabilities-used.md`](docs/capab
 
 ## Team
 
-- `Smrithi D Warrier `: `<role>`
-- `Abhiram K `: `<role>`
+- `Smrithi D Warrier`
+- `Abhiram Krishna`
 
-Example: Gulabi Mehrin dress, XS, saadhe teen hazaar tak becomes category dresses, colour pink, brand Mehrin, size XS and a maximum price of ₹3,500. The catalogue match is P0515 at ₹3,399.
+Example: `Gulabi Mehrin dress, XS, saadhe teen hazaar tak` maps to dresses, pink, Mehrin, XS and a ₹3,500 budget. The catalogue match is P0515 at ₹3,399.

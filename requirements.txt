@@ -1,0 +1,2 @@
+# The agent, tests and tools use only the Python standard library (Python 3.9+).
+# The browser demo needs Node.js 22.13+ and `npm install` inside StyleFit/.
