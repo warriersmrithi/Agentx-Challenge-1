@@ -4,7 +4,7 @@
 
 The browser assistant searches the same in-stock products as the StyleFit Shop. It shows a provisional live match as filters arrive, updates it as the request changes, and lists available sizes when none was requested. Each card uses the store photo and links to its product page. `assistant/store_agent.py` reads the request as it comes in, and `assistant/agent_server.py` loads the product list from the Node app when a session starts. The benchmark is separate: it runs `../src/agent.py` against the Challenge 1 catalogue. The supplied brief says Rezolve Labs is required, while the team reports a later clarification saying it is not. See `../docs/competition-clarification.md` and check the competition portal for the current rule.
 
-The shop seeds an in-stock Mehrin pink wrap dress in XS for ₹3,399, so the request `Gulabi Mehrin dress, XS, saadhe teen hazaar tak` has a real product to return. Existing local shop databases receive the item once on startup. The assistant maps the request to pink, Mehrin, dresses, XS and a ₹3,500 maximum. It can show the budget as soon as `saadhe teen hazaar` is complete; `tak` is optional. The Brand filter is shown with the other understood filters.
+The shop seeds an in-stock Mehrin pink wrap dress in XS for ₹3,399, so the request `Gulabi Mehrin dress, XS, saadhe teen hazaar tak` has a real product to return. Existing local shop databases receive the item once on startup. The assistant maps the request to pink, Mehrin, dresses, XS and a ₹3,500 maximum. It accepts common voice transcript variants such as `Mehra` for Mehrin and `sade teen hazar` for the budget. The Brand filter is shown with the other understood filters.
 
 Run the demo from this folder in two terminals. In terminal 1, start the Python bridge:
 

@@ -79,6 +79,8 @@ def _extract_filters(text: str, products: list[dict]) -> dict:
     # Brands are explicit in the catalogue feed; Mehrin also appears in the
     # bundled Shop demo and is kept as a known name for older saved databases.
     brands.setdefault("mehrin", "Mehrin")
+    # English-India speech recognition often hears the catalogue brand as "Mehra".
+    brands.setdefault("mehra", "Mehrin")
     brand_mentions = []
     for normalized_brand, brand in brands.items():
         brand_mentions.extend((m.start(), brand) for m in _matches(normalized, normalized_brand))
@@ -111,7 +113,7 @@ def _extract_filters(text: str, products: list[dict]) -> dict:
     budgets = []
     # Common Hinglish spoken amount; accept it as soon as the amount is complete,
     # even if the shopper has not typed the optional "tak" yet.
-    hindi_budget = re.compile(r"\b(?:saadhe|sadhe)\s+teen\s+hazaar(?:\s+tak)?\b", re.I)
+    hindi_budget = re.compile(r"\b(?:saadhe|sadhe|saade|sade)\s+teen\s+haza{1,2}r(?:\s+tak)?\b", re.I)
     budgets.extend((match.start(), 3500) for match in hindi_budget.finditer(normalized))
     for match in budget_pattern.finditer(normalized):
         value = _budget_value(match.group(1))

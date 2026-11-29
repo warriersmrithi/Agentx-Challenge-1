@@ -41,6 +41,15 @@ class HinglishRequestTests(unittest.TestCase):
         filters = _extract_filters("lal gulabi", StoreTools([PRODUCT]).products)
         self.assertEqual(filters["colour"], "pink")
 
+    def test_voice_transcription_variants_still_find_the_item(self):
+        tools = StoreTools([PRODUCT])
+        transcript = "Gulabi Mehra Mehra Mehra Sade Teen hazar"
+        filters = _extract_filters(transcript, tools.products)
+        self.assertEqual(filters["colour"], "pink")
+        self.assertEqual(filters["brand"], "Mehrin")
+        self.assertEqual(filters["max_price"], 3500)
+        self.assertEqual(tools.search(transcript, filters)[0]["id"], "P0515")
+
 
 if __name__ == "__main__":
     unittest.main()
