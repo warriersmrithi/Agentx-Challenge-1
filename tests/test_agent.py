@@ -49,6 +49,15 @@ class AgentParsingTests(unittest.TestCase):
         self.assertEqual(agent.last_filters["category"], "track pants")
         self.assertEqual(agent.last_filters["max_price"], 2500)
 
+    def test_hindi_code_mixed_dress_request(self):
+        agent = self.agent_for("Gulabi Mehrin dress, XS, saadhe teen hazaar tak")
+        self.assertEqual(agent.last_filters["category"], "dresses")
+        self.assertEqual(agent.last_filters["colour"], "pink")
+        self.assertEqual(agent.last_filters["brand"], "mehrin")
+        self.assertEqual(agent.last_filters["size"], "XS")
+        self.assertEqual(agent.last_filters["max_price"], 3500)
+        self.assertEqual(agent.finish(), "P0515")
+
     def test_compound_colour_and_size_alias(self):
         agent = self.agent_for("navy blue jacket extra large")
         self.assertEqual(agent.last_filters["colour"], "navy")

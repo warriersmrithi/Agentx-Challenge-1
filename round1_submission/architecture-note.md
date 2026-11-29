@@ -10,7 +10,7 @@ After it recognizes at least two filters, the agent searches the starter kit's l
 
 The team reports a later public-set run with 75.3% accuracy against the baseline's 52.7%, a score of 29.4 against 20.0, 1.16 words of average earliness, and one search per request. Its matching per-request log has not been saved in this repository. The detailed 27 November 2026 log is historical and predates the current commit policy; it measured 79.0% accuracy and 0.00 words of earliness. Re-run the public evaluator before presenting a verified current report. Hidden-set performance is unknown. See `../outputs/dev-summary.md`.
 
-The parser uses fixed rules and exact catalogue filters; it is not a general language model. The public catalogue and test set are small. We have not measured hidden-set performance, production hosting, or service costs.
+The parser uses fixed rules and exact catalogue filters; it is not a general language model. For example, `Gulabi Mehrin dress, XS, saadhe teen hazaar tak` maps to a pink Mehrin dress in XS under ₹3,500. The supplied catalogue's matching item is P0515 at ₹3,399. The public catalogue and test set are small. We have not measured hidden-set performance, production hosting, or service costs.
 
 ## StyleFit demo
 

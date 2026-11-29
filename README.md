@@ -2,6 +2,8 @@
 
 This project contains the Challenge 1 benchmark agent and a browser demo built into the StyleFit shop. The benchmark agent reads each request word by word, updates its filters, and searches the supplied catalogue. It can commit early when a confidence threshold and a unique exact match agree. Its final choice never drops a filter the shopper stated. The StyleFit page shows a live product preview, including when the request has no size.
 
+The benchmark parser handles the code-mixed request `Gulabi Mehrin dress, XS, saadhe teen hazaar tak` as a pink Mehrin dress in XS under ₹3,500.
+
 Repository: <https://github.com/abhiramkmarar/AgentX-Challenge1>
 
 ## Public dev-set results

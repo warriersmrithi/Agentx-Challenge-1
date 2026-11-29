@@ -29,6 +29,7 @@ NUMBER_WORDS = {
 ALIASES = {
     "color": {"colour": "colour"},
     "category": {
+        "dress": "dresses",
         "trainers": "sneakers", "shoes": "running shoes", "shoe": "running shoes",
         "sneaker": "sneakers", "trainer": "sneakers", "slides": "sandals",
         "slide": "sandals", "flip-flops": "sandals", "flipflops": "sandals",
@@ -210,11 +211,11 @@ class Agent:
             value = _budget_value(match.group(1))
             if value is not None:
                 budgets.append((match.start(), value))
+        for phrase, value in HINDI_BUDGETS.items():
+            hindi_budget = re.compile(r"\b" + re.escape(phrase) + r"(?:\s+tak)?\b")
+            budgets.extend((match.start(), value) for match in hindi_budget.finditer(normalized))
         if budgets:
             filters["max_price"] = max(budgets)[1]
-        for phrase, value in HINDI_BUDGETS.items():
-            if phrase in normalized:
-                filters["max_price"] = value
         return filters
 
     def observe(self, word):
