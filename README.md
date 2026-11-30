@@ -143,4 +143,4 @@ No Rezolve Labs capability is used. See [`docs/capabilities-used.md`](docs/capab
 - `Smrithi D Warrier`
 - `Abhiram Krishna`
 
-Example: `Gulabi Mehrin dress, XS, saadhe teen hazaar tak` maps to dresses, pink, Mehrin, XS and a ₹3,500 budget. The catalogue match is P0515 at ₹3,399.
+
