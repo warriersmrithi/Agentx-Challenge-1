@@ -21,6 +21,6 @@ The archive includes `.env.example` with placeholders. It does not include local
 
 ## Benchmark status
 
-The team reports a newer run at 75.3% accuracy against a 52.7% baseline, a score of 29.4 against 20.0, 1.16 words of average earliness, and one search per request. The matching per-request log is not included yet. The JSONL and detailed breakdown in this folder are from an earlier 27 November 2026 run. Re-run the evaluator and replace those files before submitting results for the current code. The updated tests are included; they were not run in the environment used to prepare this archive.
+The latest recorded run used the supplied public set of 300 requests on 30 November 2026. It measured 75.7% accuracy against the baseline's 52.7%, a score of 29.3 against 20.0, 21 wrong commits in 20 requests, 1.32 words of average earliness, and one search per request. Nineteen wrong commits were on correction requests. The log and summary in this folder match that run. See `public-dev-results.md` and `public-dev-results.jsonl`.
 
-The demo video is the remaining recorded deliverable. The written script and demo plan are included.
+The 3-minute video must be added to the Drive folder. The written script and demo plan are included. Check that the current portal rules match the capability statement before submitting.

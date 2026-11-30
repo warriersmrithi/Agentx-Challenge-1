@@ -1,37 +1,30 @@
 # Public dev-set results
 
-## Latest run reported by the team
+## Latest recorded run
 
-The team reports that its latest run covered 300 public requests and measured 75.3% accuracy against 52.7% for the baseline, a score of 29.4 against 20.0, average earliness of 1.16 words, and one search per request.
-
-The current per-request log has not been saved here. The detailed figures below are from the earlier 27 November 2026 run and must not be presented as the log for the latest run. Re-run the supplied evaluator to produce a matching log and verify these reported aggregate figures.
-
-## Earlier recorded run (27 November 2026)
-
-> Historical benchmark: these results were recorded before the current early-commit and strict-filter changes.
-
-Run date: 27 November 2026  
-Dataset: supplied `dev.jsonl`, 300 requests  
-Evaluator: starter-kit `evaluate.py`  
+Run date: 30 November 2026
+Dataset: supplied public `dev.jsonl`, 300 requests
+Evaluator: starter-kit `evaluate.py`
 Agent: `src/agent.py`
 
 | Measure | Agent | Baseline |
 | --- | ---: | ---: |
-| Final accuracy | 79.0% | 52.7% |
-| Score | 31.6 | 20.0 |
-| Wrong commits | 0 | 0 |
+| Final accuracy | 75.7% | 52.7% |
+| Score | 29.3 | 20.0 |
+| Wrong commits | 21 in 20 requests | 0 |
 | Searches per request | 1.00 | 1.53 |
-| Average earliness | 0.00 words | 0.00 words |
+| Average earliness | 1.32 words (10.1%) | 0 |
+| Latency | 1.51 ms/word; p95 3.10 ms | n/a |
 
 ## Accuracy by request type
 
-| Type | Requests | Accuracy | Score |
-| --- | ---: | ---: | ---: |
-| Plain | 177 | 81.9% | 32.8 |
-| Correction | 55 | 72.7% | 29.2 |
-| Late constraint | 50 | 80.0% | 32.0 |
-| Code-mixed | 25 | 68.0% | 27.4 |
+| Type | Requests | Accuracy | Wrong commits | Earliness | Score |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Plain | 177 | 76.3% | 1 | 12.6% | 37.5 |
+| Correction | 55 | 76.4% | 19 | 5.8% | -0.5 |
+| Late constraint | 50 | 80.0% | 1 | 7.1% | 34.3 |
+| Code-mixed | 25 | 60.0% | 1 | 6.9% | 24.1 |
 
-At the last word, filter accuracy was 70% for category, 99% for colour, 81% for size, 100% for brand, and 98% for maximum price. The evaluator measured 0.45 ms per word on average and 1.30 ms at p95 on this machine. Timing will vary on other computers.
+At the last word, filter accuracy was 80% for category, 99% for colour, 81% for size, 100% for brand, and 98% for maximum price. Correction requests account for 19 of the 21 wrong commits and are the clearest area for improvement.
 
-The full per-request log is `dev-results.jsonl`. These measurements cover the public dev set only; hidden-set performance is unknown. Average earliness was zero, so this run shows better final matching than the baseline but no early recommendation advantage. The agent did not use Rezolve Labs. The supplied brief says a Rezolve capability is required, while the team reports a later clarification saying it is not. Check the current rule in the competition portal.
+The per-request log is `dev-results.jsonl`. These are measurements on the public development set only; hidden-set results are unknown. Results can change with code or environment changes, so rerun the included evaluator before making new performance claims.

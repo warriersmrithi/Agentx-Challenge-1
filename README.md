@@ -10,21 +10,14 @@ A shopping agent that reads a request **one word at a time**, searches early, an
 
 | Measure | This agent | Baseline (waits for the full request) |
 | --- | ---: | ---: |
-| Final accuracy | 100.0% | 52.7% |
-| Wrong commits | 0 | 0 |
-| Score | **43.1** | 20.0 |
-| Earliness | 0.78 words before the end (5.6%; best possible on this set 16.3%) | 0 |
-| Searches per request | 1.13 (0.13 wasted) | 1.53 |
-| Latency | 0.09 ms per word | n/a |
+| Final accuracy | 75.7% | 52.7% |
+| Wrong commits | 21 in 20 requests | 0 |
+| Score | **29.3** | 20.0 |
+| Earliness | 1.32 words before the end (10.1%; best possible on this set 16.3%) | 0 |
+| Searches per request | 1.00 | 1.53 |
+| Latency | 1.51 ms per word; p95 3.10 ms | n/a |
 
-| Policy (ablation) | Score | Wrong commits | Earliness |
-| --- | ---: | ---: | ---: |
-| Commit the moment the match is unique | 41.7 | 19 | 16.1% |
-| Strict risk gate | 42.6 | 0 | 4.8% |
-| **Strict risk gate + twin pruning (default)** | **43.1** | **0** | **5.6%** |
-| Fast mode (`AGENT_MODE=fast`) | 45.2 | 1 | 10.3% |
-
-The default gives up some earliness to keep wrong commits at zero, because a wrong commit costs far more than a late right answer. Full tables: [`outputs/ablation.md`](outputs/ablation.md) and [`outputs/dev-summary.md`](outputs/dev-summary.md).
+The largest weakness is handling corrections: 19 of the 21 wrong commits came from correction requests. These are fresh results from the public development set, not the hidden evaluation set. Full breakdown: [`outputs/dev-summary.md`](outputs/dev-summary.md).
 
 ## How it works
 

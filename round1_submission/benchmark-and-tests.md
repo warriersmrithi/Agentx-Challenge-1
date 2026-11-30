@@ -29,18 +29,20 @@ python3 -m unittest discover -s tests -v
 
 The evaluator runs the supplied 300-request public dev set and compares the agent with the starter baseline. It prints overall and request-type results, then saves one JSON record per request to `outputs/dev-results.jsonl`. Running it again replaces that log. Add `--no-baseline` to skip the baseline comparison. The public set is for development; it is not the hidden evaluation set.
 
-## Latest run status
+## Latest recorded run
 
-The team reports a latest run with 75.3% accuracy against the baseline's 52.7%, a score of 29.4 against 20.0, 1.16 words of average earliness, and one search per request. The matching per-request log is not in this repository yet. Re-run the commands above to verify and save it before reporting these figures.
-
-The checked-in log and table below were measured on 27 November 2026, before the current early-commit and strict-filter changes. They are historical and do not measure the current `src/agent.py`.
+Run date: 30 November 2026
+Dataset: supplied public `dev.jsonl`, 300 requests
+Evaluator: starter-kit `evaluate.py`
+Agent: `src/agent.py`
 
 | Measure | Agent | Baseline |
 | --- | ---: | ---: |
-| Accuracy | 79.0% | 52.7% |
-| Score | 31.6 | 20.0 |
-| Wrong commits | 0 | 0 |
+| Final accuracy | 75.7% | 52.7% |
+| Score | 29.3 | 20.0 |
+| Wrong commits | 21 in 20 requests | 0 |
 | Searches per request | 1.00 | 1.53 |
-| Average earliness | 0.00 words | 0.00 words |
+| Average earliness | 1.32 words (10.1%) | 0 |
+| Latency | 1.51 ms/word; p95 3.10 ms | n/a |
 
-Accuracy by request type: plain 81.9%, corrections 72.7%, late constraints 80.0%, and code-mixed 68.0%. Run time varies by computer, so the recorded latency is not a general performance guarantee. These results do not predict hidden-set performance.
+There were 19 wrong commits in correction requests, one in a late-constraint request, and one in a plain request. The per-request results are saved in `outputs/dev-results.jsonl`. This is a public-set development result, not a prediction of hidden-set performance.
